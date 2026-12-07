@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PlatPlus//</title>
+    <link rel="stylesheet" href="pasta do CSS">
+    <script src="pasta do java"></script>
+</head>
+
+<body class="pagina-interna">
+    <a class="pular-contudo" href="#conteudo">Pular para o conteudo</a>
+    <header class="barra-superior">
+        <a class="marca" href="dashboard">
+            <img src="caminho da pasta" alt="Logo PlatPlus//">
+            <span>PlatPlus</span>
+        </a>
+
+        <form class="buscar-global" role="search" action="#" method="get">
+            <label for="buscar-global">Buscar em toda plataforma</label>
+            <input type="search" id="buscar-global" name="q" placeholder="ID, Aluno ou Projeto">
+            <button type="submit">Buscar</button>
+        </form>
+
+        <a class="alertas" href="notificacoes.html">Alerta <span class="contador">3</span></a>
+        <a class="avatar" href="configuracoes.html" title="Meu Perfil">AB</a>
+    </header>
+
+    <nav class="menu-lateral" aria-label="Menu lateral">
+        <ul>
+            <li><a href="dashboard.html" arial-current="page">Dashboard</a></li>
+            <li><a href="projetos.html">Projetos</a></li>
+            <li><a href="grupos.html">Grupos</a></li>
+            <li><a href="pessoas.html">Pessoas</a></li>
+            <li><a href="notificacoes.html">Notificações</a></li>
+            <li><a href="configuracoes.html">Configurações</a></li>
+        </ul>
+
+        <div class="menu-rodape">
+            <button type="button" id="btn-tema">Tema: Claro - Escuro</button>
+            <button type="button" id="btn-recolher-menu" aria-label="Recolher menu">Recolher</button>
+        </div>
+    </nav>
+
+    <main id="conteudo">
+        <header class="cabecalho-pagina">
+            <hi>Dashboard</hi>
+            <div class="acoes-pagina">
+                <a class="btn-primario" href="#">+ Ação Principal</a>
+            </div>
+        </header>
+
+        <header class="cabecalho-pagina">
+            <h1>Dashboard</h1>
+            <div class="acoes-pagina">
+                <a class="btn-primario" href="projetos.html" data-papel="coordenador gestor">+ Ação Principal</a>
+                <a class="btn-secundario" href="gripo-form.html" data-papel="coordenador gestor">+ Equipe</a>
+            </div>
+        </header>
+
+        <form class="buscar-pagina" role="search" action="projetos.html" method="get">
+            <label for="buscar-dashoboard">Buscar por ID, Aluno ou Projeto</label>
+            <input type="search" id="buscar-dashboard" name="q" placeholder="Ex.: #15678">
+            <button type="submit">Buscar</button>
+        </form>
+
+        <section arial-labelledby="titulo-resumo">
+            <h2 id="titulo-resumo">Resumo</h2>
+            <ul class="card-resumo">
+                <li>
+                    <a class="card-resumo" href="projetos.html?filtro=ativo">
+                        <strong class="numero">12</strong>
+                        <span>Projetos Ativos</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="card-resumo" href="grupos.html">
+                        <strong class="numero">4</strong>
+                        <span>Grupos Formados</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="card-resumo" href="projetos.html?filtro=pendentes">
+                        <strong class="numero">9</strong>
+                        <span>Projetos Pendentes</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="card-resumo" href="notificacoes.html?aba=prazos">
+                        <strong class="numero">3</strong>
+                        <span>Prazos em Alerta</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+        <section aria-labelledby="titulo-status">
+            <h2 id="titulo-status">Projeto por Status</h2>
+            <figure class="grafico-status">
+                <div class="rosca" arial-hidden="true"></div>
+                <figcaption>
+                    <ul class="legenda-status">
+                        <li><span class="status status-em-dia">Em dia</span> 5 Projetos</li>
+                        <li><span class="status status-em-dia">Atenção</span> 3 Projetos</li>
+                        <li><span class="status status-em-dia">Critico</span> 1 Projetos</li>
+                        <li><span class="status status-em-dia">Não Iniciado</span> 2 Projetos</li>
+                        <li><span class="status status-em-dia">Concluido</span> 1 Projetos</li>
+                    </ul>
+                </figcaption>
+            </figure>
+        </section>
+        <section aria-describedby="titulo-ativado">
+            <h2 id="titulo-ativado">Atividades Recentes</h2>
+            <ol class="feed-atividade">
+                <li>
+                    <a href="projeto-detalhe.html">Grupo B alocado no projeto #1802</a>
+                    <time datetime="2026-11-23T17:40">Há 10 min</time>
+                </li>
+                <li>
+                    <a href="projeto-detalhe.html#arquivos">Novo arquivo no projeto #1802</a>
+                    <time datetime="2026-11-23T16:50">Há 1 hora</time>
+                </li>
+                <li>
+                    <a href="projeto-detalhe.html">Projeto #1795 passou a</a>
+                    <time datetime="2026-11-23T17:40">Há 10 min</time>
+                </li>
+                <li>
+                    <a href="projeto-detalhe.html">Grupo B alocado no projeto #1802<span 
+                            class="status status-critico">Critico</span></a>
+                    <time datetime="2026-11-22">Ontem/time>
+                    </li>
+                </ol>
+                <a href="notificacoes.html">Ver todas as notificações</a>
+            </section>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,16 @@
+INSERT INTO setores (nome, sigla) VALUES
+        ('Gestão de Pré-Vendas', 'GPV'),
+        ('Gestão de Projetos', 'GPO'),
+        ('Gestão de Processos Financeiros', 'GPF'),
+        ('Gestão de Recursos Humanos', 'GRH'),
+        ('Ambiental, Social e Governamental', 'ASG'),
+        ('Gestão da Qualidade', 'GQA'),
+        ('Gestão de Cloud', 'CLD'),
+        ('Gestão de Web Design', 'GWD'),
+        ('Gestão de Low Code', 'GLC'),
+        ('Gestão de Hard Code', 'GHC'),
+        ('Comunicação Digital', 'CMD'),
+        ('Marketing Digital Estratégico', 'MKT'),
+        ('Gestão Escolar e Tutoria', 'GET'),
+        ('Pesquisa Científica Aplicada', 'PCA'),
+        ('Gestão de Inteligência Artificial', 'GIA');
