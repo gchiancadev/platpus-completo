@@ -32,7 +32,7 @@ public class Sprint {
     @Column(nullable = false)
     private Integer numero;
 
-    @Column(name = "sprint_name", nullable = false, length = 100)
+    @Column(name = "sprint_name", nullable = false, length = 150)
     private String sprintName;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -40,7 +40,7 @@ public class Sprint {
     private Projetos projeto;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "stauts", nullable = false, length = 150)
+    @Column(name = "status", nullable = false, length = 50)
     private StatusSprint statusSprint;
 
     @Column(name = "data_inicio")
