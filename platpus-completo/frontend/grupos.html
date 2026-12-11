@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  grupos.html — LISTA DE GRUPOS (Página 4)
+  Um cartão por grupo: projeto, líder, capacidade e saúde.
+  Moldura (barra superior + menu) copiada do modelo.html.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupos · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 3. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/equipes-e-pessoas.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna" data-pagina="grupos">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="grupos.html" aria-current="page">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html">Cadastros</a></li>
+      <li><a href="notificacoes.html">Notificações</a></li>
+      <li><a href="configuracoes.html">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <!-- BLOCO 1: título, busca e botão Novo grupo -->
+    <header class="cabecalho-pagina">
+      <h1>Grupos</h1>
+      <div class="acoes-pagina">
+        <a class="btn btn-primario" href="grupo-form.html" data-papel="coordenador gestor">+ Novo grupo</a>
+      </div>
+    </header>
+
+    <form class="busca-pagina" id="form-busca-grupos" role="search" action="grupos.html" method="get">
+      <label for="busca-grupo">Buscar grupo, líder ou projeto</label>
+      <input type="search" id="busca-grupo" name="q" placeholder="Grupo, líder ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Líder de PMO e Mentor veem TODOS os grupos; aqui escolhem ver só os deles.
+         data-papel="coordenador" = só aparece para Líder de PMO e Mentor. -->
+    <div class="abas-filtro visao-minha" id="visao-minha" role="group" aria-label="Quais grupos mostrar" data-papel="coordenador" hidden>
+      <button type="button" aria-pressed="true" data-filtro="todos">Todos os grupos</button>
+      <button type="button" aria-pressed="false" data-filtro="meus">Só os meus</button>
+    </div>
+
+    <!-- BLOCO 2: um cartão por grupo -->
+    <ul class="grade-cartoes" id="cartoes-grupos">
+      <li>
+        <article class="cartao-grupo">
+          <!-- O link fica no título: o clique abre o detalhe. -->
+          <h2><a href="grupo-detalhe.html">Grupo A</a></h2>
+          <!-- BLOCO 4: saúde no padrão de status -->
+          <span class="status status-em-dia">Em dia</span>
+          <p>Projeto <a href="projeto-detalhe.html">#1798</a> · Líder: Ana Beatriz</p>
+          <!-- BLOCO 3: capacidade em barra E em texto.
+               <meter> mede um valor dentro de um limite (6 de 8). <progress> é para tarefas em andamento. -->
+          <meter min="0" max="8" value="6">6 de 8</meter>
+          <p>6 de 8 integrantes</p>
+        </article>
+      </li>
+      <li>
+        <article class="cartao-grupo">
+          <h2><a href="grupo-detalhe.html">Grupo B</a></h2>
+          <span class="status status-atencao">Atenção</span>
+          <p>Projeto <a href="projeto-detalhe.html">#1802</a> · Líder: Daniel Costa</p>
+          <meter min="0" max="8" value="8">8 de 8</meter>
+          <p>8 de 8 integrantes</p>
+        </article>
+      </li>
+      <li>
+        <article class="cartao-grupo">
+          <h2><a href="grupo-detalhe.html">Grupo C</a></h2>
+          <span class="status status-critico">Crítico</span>
+          <p>Projeto <a href="projeto-detalhe.html">#1795</a> · Líder: Bruna Lima</p>
+          <meter min="0" max="8" value="4">4 de 8</meter>
+          <p>4 de 8 integrantes</p>
+        </article>
+      </li>
+      <li>
+        <article class="cartao-grupo">
+          <h2><a href="grupo-detalhe.html">Grupo D</a></h2>
+          <span class="status status-nao-iniciado">Não iniciado</span>
+          <p>Sem projeto alocado · Líder: a definir</p>
+          <meter min="0" max="8" value="2">2 de 8</meter>
+          <p>2 de 8 integrantes</p>
+        </article>
+      </li>
+    </ul>
+  </main>
+
+</body>
+</html>

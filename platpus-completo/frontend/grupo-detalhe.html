@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!--
+  grupo-detalhe.html — DETALHE DO GRUPO (Página 4)
+  Organograma feito com listas dentro de listas + área de alocação.
+  Moldura (barra superior + menu) copiada do modelo.html.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupo A · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 3. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/equipes-e-pessoas.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna" data-pagina="grupo-detalhe">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="grupos.html" aria-current="page">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html">Cadastros</a></li>
+      <li><a href="notificacoes.html">Notificações</a></li>
+      <li><a href="configuracoes.html">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <!-- BLOCO 4: cabeçalho com status e capacidade (preenchidos pelo JavaScript) -->
+    <header class="cabecalho-pagina">
+      <p class="trilha"><a href="grupos.html">Grupos</a> / <span id="grp-trilha">—</span></p>
+      <h1 id="grp-nome">Carregando…</h1>
+      <span class="status" id="grp-status">—</span>
+      <p class="capacidade">
+        <meter id="grp-meter" min="0" max="8" value="0">0</meter> <span id="grp-capacidade">—</span>
+      </p>
+      <div class="acoes-pagina">
+        <a class="btn btn-secundario" id="link-editar" href="grupo-form.html" data-papel="coordenador gestor">Editar</a>
+        <!-- Destituir: apaga o grupo. Os integrantes ficam no projeto, sem grupo,
+             e dá para criar um grupo novo depois. -->
+        <button class="btn btn-contorno" type="button" id="btn-destituir" data-papel="coordenador gestor">Destituir grupo</button>
+      </div>
+    </header>
+
+    <!-- BLOCO 1: abas -->
+    <nav class="abas" aria-label="Seções do grupo">
+      <ul>
+        <li><a href="#visao-geral" aria-current="true">Visão geral</a></li>
+        <li><a href="#sprint">Sprint</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== ABA: VISÃO GERAL ===== -->
+    <section id="visao-geral" class="aba-conteudo" aria-labelledby="titulo-visao">
+      <h2 id="titulo-visao">Visão geral</h2>
+      <dl class="lista-dados cartao">
+        <dt>Projeto alocado</dt><dd id="grp-projeto">—</dd>
+        <dt>Gestor PMO</dt><dd id="grp-gestor">—</dd>
+        <dt>Líder</dt><dd id="grp-lider">—</dd>
+        <dt>Turno</dt><dd id="grp-turno">—</dd>
+        <dt>Tarefas entregues</dt><dd id="grp-entregues">0</dd>
+        <dt>Tarefas atrasadas</dt><dd id="grp-atrasadas">0</dd>
+      </dl>
+    </section>
+
+    <!-- ===== ABA: SPRINT ===== -->
+    <section id="sprint" class="aba-conteudo" aria-labelledby="titulo-sprint">
+      <h2 id="titulo-sprint">Sprint atual</h2>
+      <div class="cartao">
+        <p id="grp-sprint-texto">Sem sprint em andamento.</p>
+        <progress id="grp-sprint-progresso" value="0" max="100">0%</progress>
+        <p id="grp-sprint-percentual">0% das tarefas da sprint concluídas.</p>
+      </div>
+    </section>
+
+    <!-- ===== ABA: EQUIPE (organograma + alocação) ===== -->
+    <section id="equipe" class="aba-conteudo" aria-labelledby="titulo-equipe">
+      <h2 id="titulo-equipe">Equipe</h2>
+
+      <!-- Inserir integrante: quem já estiver em outro grupo sai de lá -->
+      <form id="form-add-integrante" class="formulario formulario-linha" data-papel="coordenador gestor">
+        <label for="add-integrante">Inserir integrante</label>
+        <select id="add-integrante" name="pessoa" required>
+          <option value="">Escolha um estagiário</option>
+        </select>
+        <button class="btn btn-primario" type="submit">Inserir no grupo</button>
+      </form>
+
+      <div class="area-alocacao">
+        <!-- BLOCO 2: organograma com listas dentro de listas -->
+        <figure class="organograma">
+          <figcaption id="org-legenda">Organograma</figcaption>
+          <ul>
+            <li>
+              <span class="no-organograma" id="org-gestor">Gestor PMO</span>
+              <ul>
+                <li>
+                  <span class="no-organograma" id="org-lider">Líder</span>
+                  <!-- Colaboradores: zona onde se solta quem for alocado -->
+                  <ul class="zona-soltar" id="org-membros" data-destino="grupo"></ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </figure>
+
+        <!-- BLOCO 3: pessoas sem grupo -->
+        <aside class="sem-grupo" aria-labelledby="titulo-sem-grupo">
+          <h3 id="titulo-sem-grupo">Sem grupo</h3>
+          <ul class="zona-soltar" id="lista-sem-grupo" data-destino="sem-grupo"></ul>
+          <p class="dica">Arraste uma pessoa para o organograma para alocá-la, ou de volta para cá para tirá-la do grupo. Ou use os botões Remover e Inserir.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

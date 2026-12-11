@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!--
+  configuracoes.html — CONFIGURAÇÕES (Página 7)
+  Perfil, aparência, segurança e auditoria (só Mentor).
+  Moldura (barra superior + menu) copiada do modelo.html.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 1. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/base-e-acesso.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna" data-pagina="configuracoes">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="grupos.html">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html">Cadastros</a></li>
+      <li><a href="notificacoes.html">Notificações</a></li>
+      <li><a href="configuracoes.html" aria-current="page">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <header class="cabecalho-pagina">
+      <h1>Configurações</h1>
+    </header>
+
+    <!-- BLOCO 1: Meu perfil. Vem do cadastro; o papel é só leitura (não é um campo). -->
+    <section class="cartao" aria-labelledby="titulo-perfil">
+      <h2 id="titulo-perfil">Meu perfil</h2>
+      <dl class="lista-dados">
+        <dt>Nome</dt><dd id="perfil-nome">—</dd>
+        <dt>RA</dt><dd id="perfil-ra">—</dd>
+        <dt>E-mail</dt><dd id="perfil-email">—</dd>
+        <dt>Título</dt><dd id="perfil-titulo">—</dd>
+        <dt>Cargo</dt><dd><span id="perfil-papel">—</span> <small>(só leitura)</small></dd>
+      </dl>
+      <button class="btn btn-secundario" type="button" id="btn-editar-perfil">Editar</button>
+    </section>
+
+    <!-- BLOCO 2: Aparência. Agora cada radio tem value: é ele que diz ao JS qual foi escolhido. -->
+    <section class="cartao" aria-labelledby="titulo-aparencia">
+      <h2 id="titulo-aparencia">Aparência</h2>
+      <form id="form-aparencia">
+        <fieldset>
+          <legend>Tema</legend>
+          <label><input type="radio" name="tema" value="claro" checked> Claro</label>
+          <label><input type="radio" name="tema" value="escuro"> Escuro</label>
+          <label><input type="radio" name="tema" value="sistema"> Sistema</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Visualização</legend>
+          <label><input type="radio" name="visao" value="icones"> Ícones</label>
+          <label><input type="radio" name="visao" value="lista" checked> Lista</label>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- BLOCO 3: Segurança. Alterar senha + Sair. -->
+    <section class="cartao" aria-labelledby="titulo-seguranca">
+      <h2 id="titulo-seguranca">Segurança</h2>
+      <!-- Aviso do PRIMEIRO ACESSO: aparece para quem entrou com a senha padrão
+           (ou veio do link de "Esqueci minha senha"). O JavaScript mostra. -->
+      <p class="mensagem mensagem-erro" id="aviso-primeiro-acesso" role="alert" hidden>
+        Primeiro acesso: crie uma senha só sua para continuar usando a plataforma.
+      </p>
+      <form id="form-senha" method="post">
+        <div id="bloco-senha-atual">
+          <label for="senha-atual">Senha atual</label>
+          <input type="password" id="senha-atual" name="senha-atual" autocomplete="current-password" required>
+        </div>
+
+        <label for="senha-nova">Nova senha</label>
+        <input type="password" id="senha-nova" name="senha-nova" minlength="8" autocomplete="new-password" required>
+
+        <label for="senha-nova2">Confirmar nova senha</label>
+        <input type="password" id="senha-nova2" name="senha-nova2" minlength="8" autocomplete="new-password" required>
+
+        <button class="btn btn-secundario" type="submit">Alterar senha</button>
+        <p id="msg-senha" class="mensagem" role="status" hidden></p>
+      </form>
+      <!-- Sair volta ao login (fluxo 1, passo 5). -->
+      <a class="btn btn-contorno" id="btn-sair" href="index.html">Sair</a>
+    </section>
+
+    <!-- BLOCO 4: Auditoria, só Mentor. data-papel="coordenador" avisa o JS para esconder
+         esta seção de quem não é Mentor. -->
+    <section class="cartao" id="auditoria" data-papel="coordenador" aria-labelledby="titulo-auditoria">
+      <h2 id="titulo-auditoria">Auditoria <small>só Mentor</small></h2>
+      <table class="tabela">
+        <caption>Histórico de acessos</caption>
+        <thead>
+          <tr>
+            <th scope="col">Usuário</th>
+            <th scope="col">Data</th>
+            <th scope="col">Ação</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-auditoria"></tbody>
+      </table>
+    </section>
+  </main>
+
+</body>
+</html>

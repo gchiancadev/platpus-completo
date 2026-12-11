@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--
+  dashboard.html — DASHBOARD (Página 2)
+  A "torre de controle": a situação de tudo em uma tela.
+  Moldura (barra superior + menu) copiada do modelo.html.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 1. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/base-e-acesso.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna" data-pagina="dashboard">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="grupos.html">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html">Cadastros</a></li>
+      <li><a href="notificacoes.html">Notificações</a></li>
+      <li><a href="configuracoes.html">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <!-- CABEÇALHO DA PÁGINA: título + atalhos (bloco 2 da maquete) -->
+    <header class="cabecalho-pagina">
+      <h1>Dashboard</h1>
+      <div class="acoes-pagina">
+        <!-- data-papel: só Mentor e Líder de PMO PMO veem estes botões (o JS esconde para os outros). -->
+        <a class="btn btn-primario" href="projeto-form.html" data-papel="coordenador gestor">+ Projeto</a>
+        <a class="btn btn-secundario" href="grupo-form.html" data-papel="coordenador gestor">+ Equipe</a>
+      </div>
+    </header>
+
+    <!-- BLOCO 1: busca do dashboard (ID, aluno ou projeto) -->
+    <form class="busca-pagina" role="search" action="projetos.html" method="get">
+      <label for="busca-dashboard">Buscar por ID, aluno ou projeto</label>
+      <input type="search" id="busca-dashboard" name="q" placeholder="Ex.: #1798">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- BLOCO 3: quatro cards de resumo. Cada card é um link: o clique abre a lista já filtrada. -->
+    <section aria-labelledby="titulo-resumo">
+      <h2 id="titulo-resumo">Resumo</h2>
+      <ul class="cards-resumo">
+        <li>
+          <a class="card-resumo" href="projetos.html?filtro=ativos">
+            <strong class="numero" data-contador="projetos-ativos">0</strong>
+            <span>Projetos ativos</span>
+          </a>
+        </li>
+        <li>
+          <a class="card-resumo" href="grupos.html">
+            <strong class="numero" data-contador="grupos">0</strong>
+            <span>Grupos formados</span>
+          </a>
+        </li>
+        <li>
+          <a class="card-resumo" href="projetos.html?filtro=pendentes">
+            <strong class="numero" data-contador="demandas">0</strong>
+            <span>Demandas pendentes</span>
+          </a>
+        </li>
+        <li>
+          <a class="card-resumo" href="notificacoes.html?aba=prazos">
+            <strong class="numero" data-contador="prazos">0</strong>
+            <span>Prazos em alerta</span>
+          </a>
+        </li>
+        <!-- Tarefas entregues pelo Estagiário esperando a revisão do Gestor PMO -->
+        <li>
+          <a class="card-resumo card-aprovacao" href="#aprovacoes">
+            <strong class="numero" data-contador="aprovacao">0</strong>
+            <span>Aguardando aprovação</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- BLOCO APROVAÇÕES: só para quem aprova (Gestor PMO e acima). Lista as
+         tarefas em "Pendente de aprovação", com Aprovar e Devolver ali mesmo. -->
+    <section class="cartao" id="aprovacoes" data-papel="coordenador gestor" aria-labelledby="titulo-aprovacoes">
+      <h2 id="titulo-aprovacoes">Aguardando sua aprovação</h2>
+      <ul class="lista-aprovacoes" id="lista-aprovacoes"></ul>
+    </section>
+
+    <!-- BLOCO 4: projetos por status. O gráfico de rosca será desenhado com CSS/JS.
+         A legenda em texto já fica pronta: a cor nunca aparece sozinha. -->
+    <section aria-labelledby="titulo-status">
+      <h2 id="titulo-status">Projetos por status</h2>
+      <figure class="grafico-status">
+        <div class="rosca" id="rosca-status" aria-hidden="true"></div>
+        <figcaption>
+          <ul class="legenda-status" id="legenda-status">
+            <li><span class="status status-em-dia">Em dia</span> 5 projetos</li>
+            <li><span class="status status-atencao">Atenção</span> 3 projetos</li>
+            <li><span class="status status-critico">Crítico</span> 1 projeto</li>
+            <li><span class="status status-nao-iniciado">Não iniciado</span> 2 projetos</li>
+            <li><span class="status status-concluido">Concluído</span> 1 projeto</li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- BLOCO 5: atividades recentes. <ol> porque a ORDEM importa (mais recente primeiro).
+         <time datetime="..."> guarda a data em formato de máquina; o texto é para pessoas. -->
+    <section aria-labelledby="titulo-atividades">
+      <h2 id="titulo-atividades">Atividades recentes</h2>
+      <ol class="feed-atividades" id="feed-atividades">
+        <li>
+          <a href="grupo-detalhe.html">Grupo B alocado no projeto #1798</a>
+          <time datetime="2026-11-23T17:40">há 10 min</time>
+        </li>
+        <li>
+          <a href="projeto-detalhe.html#arquivos">Novo arquivo no projeto #1802</a>
+          <time datetime="2026-11-23T16:50">há 1 h</time>
+        </li>
+        <li>
+          <a href="projeto-detalhe.html">Projeto #1795 passou a <span class="status status-critico">Crítico</span></a>
+          <time datetime="2026-11-22">ontem</time>
+        </li>
+      </ol>
+      <a href="notificacoes.html">Ver todas as notificações</a>
+    </section>
+  </main>
+
+</body>
+</html>

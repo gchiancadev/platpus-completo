@@ -1,0 +1,1553 @@
+/* ============================================
+   PlatPlus + · projetos.css
+   Pessoa 2 · Projetos
+   Páginas que usam este arquivo: projetos, projeto-form, projeto-detalhe
+   As seções marcadas com (comum) são IGUAIS
+   nos três arquivos do time.
+   Organização:
+   1. Variáveis e tema escuro (comum)
+   2. Base (comum)
+   3. Utilitários (comum)
+   4. Botões, status e mensagens (comum)
+   5. Formulários (comum)
+   6. Moldura das telas internas (comum)
+   7. Componentes
+   8. Páginas
+   9. Responsivo (celular)
+   10. Impressão (Exportar PDF)
+   ============================================ */
+
+/* ---------- 1. VARIÁVEIS E TEMA ESCURO ---------- */
+:root {
+  /* Paleta oficial do Figma */
+  --azul-primario: #0540F2; /* botões e item ativo */
+  --azul-claro: #056CF2; /* links */
+  --azul-profundo: #022B7A; /* cabeçalhos */
+  --azul-noite: #010A26; /* menu */
+  --preto: #0D0D0D; /* superfícies do modo escuro */
+  /* Cores de interface (tema claro) */
+  --fundo: #F4F6FB;
+  --superficie: #FFFFFF;
+  --superficie-2: #EEF2FB;
+  --texto: #0D1530;
+  --texto-suave: #5B6478;
+  --borda: #DCE2EE;
+  --sombra: 0 1px 3px rgba(1, 10, 38, 0.08), 0 4px 12px rgba(1, 10, 38, 0.04);
+  /* Status: texto e fundo */
+  --em-dia: #1E7A47;
+  --em-dia-fundo: #E3F4EA;
+  --atencao: #8A5D00;
+  --atencao-fundo: #FDF1D6;
+  --critico: #B42828;
+  --critico-fundo: #FBE5E5;
+  --nao-iniciado: #4E5668;
+  --nao-iniciado-fundo: #ECEEF2;
+  --concluido: #022B7A;
+  --concluido-fundo: #E1E9FB;
+  /* Medidas */
+  --raio: 10px;
+  --raio-pequeno: 6px;
+  --largura-menu: 232px;
+  --altura-topo: 64px;
+  color-scheme: light;
+}
+
+/* Tema escuro: o JavaScript coloca data-tema="escuro" no <html> */
+html[data-tema="escuro"] {
+  --fundo: var(--preto);
+  --superficie: #151A2C;
+  --superficie-2: #1C2338;
+  --texto: #E8ECF6;
+  --texto-suave: #A3ADC4;
+  --borda: #2A3252;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --azul-claro: #6EA2FF;
+  --azul-profundo: #BFD0FF;
+  --em-dia: #7FD6A3;
+  --em-dia-fundo: #133222;
+  --atencao: #F2C96B;
+  --atencao-fundo: #3A2C0B;
+  --critico: #FF9B9B;
+  --critico-fundo: #3D1616;
+  --nao-iniciado: #C0C7D6;
+  --nao-iniciado-fundo: #262C3D;
+  --concluido: #BFD0FF;
+  --concluido-fundo: #1B2A55;
+  color-scheme: dark;
+}
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  line-height: 1.25;
+  color: var(--azul-profundo);
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+h4 {
+  font-size: 0.95rem;
+}
+
+p {
+  margin: 0 0 0.75em;
+}
+
+small {
+  color: var(--texto-suave);
+  font-weight: normal;
+}
+
+a {
+  color: var(--azul-claro);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Foco visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 3. UTILITÁRIOS ---------- */
+/* Esconde da tela, mas o leitor de tela continua lendo */
+.visualmente-oculto,
+.busca-global label {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Pular para o conteúdo": só aparece quando recebe foco (tecla Tab) */
+.pular-conteudo {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--azul-primario);
+  color: #fff;
+  border-radius: var(--raio-pequeno);
+}
+
+.pular-conteudo:focus {
+  top: 8px;
+}
+
+.dica {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ---------- 4. BOTÕES, STATUS E MENSAGENS ---------- */
+button,
+.btn {
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-pequeno);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn-primario {
+  background: var(--azul-primario);
+  color: #fff;
+}
+
+.btn-primario:hover {
+  background: #0433C2;
+}
+
+.btn-secundario {
+  background: var(--superficie);
+  color: var(--azul-profundo);
+  border-color: var(--borda);
+}
+
+.btn-secundario:hover {
+  border-color: var(--azul-claro);
+}
+
+.btn-contorno {
+  background: transparent;
+  color: var(--critico);
+  border-color: currentColor;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Status: sempre cor + texto */
+.status,
+.tipo,
+.prioridade {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.status-em-dia {
+  color: var(--em-dia);
+  background: var(--em-dia-fundo);
+}
+
+.status-atencao {
+  color: var(--atencao);
+  background: var(--atencao-fundo);
+}
+
+.status-critico {
+  color: var(--critico);
+  background: var(--critico-fundo);
+}
+
+.status-nao-iniciado {
+  color: var(--nao-iniciado);
+  background: var(--nao-iniciado-fundo);
+}
+
+.status-concluido {
+  color: var(--concluido);
+  background: var(--concluido-fundo);
+}
+
+.prioridade-baixa {
+  color: var(--nao-iniciado);
+  background: var(--nao-iniciado-fundo);
+}
+
+.prioridade-media {
+  color: var(--atencao);
+  background: var(--atencao-fundo);
+}
+
+.prioridade-alta {
+  color: var(--critico);
+  background: var(--critico-fundo);
+}
+
+.prioridade-feito {
+  color: var(--em-dia);
+  background: var(--em-dia-fundo);
+}
+
+.tipo-prazo {
+  color: var(--atencao);
+  background: var(--atencao-fundo);
+}
+
+.tipo-alocacao {
+  color: var(--concluido);
+  background: var(--concluido-fundo);
+}
+
+.tipo-arquivo {
+  color: var(--nao-iniciado);
+  background: var(--nao-iniciado-fundo);
+}
+
+.tipo-sprint {
+  color: var(--azul-primario);
+  background: rgba(5, 64, 242, 0.1);
+}
+
+.tipo-kanban {
+  color: var(--em-dia);
+  background: var(--em-dia-fundo);
+}
+
+.tipo-critico {
+  color: var(--critico);
+  background: var(--critico-fundo);
+}
+
+/* Mensagens de erro, sucesso e aviso */
+.mensagem {
+  padding: 10px 14px;
+  border-radius: var(--raio-pequeno);
+  font-size: 0.95rem;
+}
+
+.mensagem-erro {
+  color: var(--critico);
+  background: var(--critico-fundo);
+}
+
+.mensagem-sucesso {
+  color: var(--em-dia);
+  background: var(--em-dia-fundo);
+}
+
+.mensagem-info {
+  color: var(--concluido);
+  background: var(--concluido-fundo);
+}
+
+/* ---------- 5. FORMULÁRIOS ---------- */
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+label.opcao,
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  margin: 8px 0;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  accent-color: var(--azul-primario);
+}
+
+input[type="file"] {
+  padding: 8px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--azul-claro);
+}
+
+/* Campo inválido: só depois que a pessoa mexeu nele */
+input:user-invalid,
+select:user-invalid {
+  border-color: var(--critico);
+}
+
+fieldset {
+  margin: 0 0 16px;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+legend {
+  padding: 0 6px;
+  font-weight: 700;
+  color: var(--azul-profundo);
+}
+
+form small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+}
+
+.legenda-obrigatorio {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.acoes-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.formulario {
+  max-width: 720px;
+  padding: 24px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* ---------- 6. MOLDURA DAS TELAS INTERNAS ---------- */
+.pagina-interna {
+  display: grid;
+  grid-template-columns: var(--largura-menu) 1fr;
+  grid-template-rows: var(--altura-topo) 1fr;
+  grid-template-areas:
+    "topo topo"
+    "menu conteudo";
+  min-height: 100vh;
+}
+
+/* Barra superior */
+.barra-superior {
+  grid-area: topo;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--azul-profundo);
+  text-decoration: none;
+}
+
+.marca img {
+  border-radius: 8px;
+}
+
+.busca-global {
+  flex: 1;
+  display: flex;
+  max-width: 520px;
+  margin-left: 24px;
+}
+
+.busca-global input {
+  border-radius: var(--raio-pequeno) 0 0 var(--raio-pequeno);
+}
+
+.busca-global button {
+  padding: 0 16px;
+  border: 1px solid var(--azul-primario);
+  border-radius: 0 var(--raio-pequeno) var(--raio-pequeno) 0;
+  background: var(--azul-primario);
+  color: #fff;
+  font-weight: 600;
+}
+
+.alertas {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--critico);
+}
+
+.contador[data-zero] {
+  background: var(--nao-iniciado);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--azul-primario);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Menu lateral */
+.menu-lateral {
+  grid-area: menu;
+  position: sticky;
+  top: var(--altura-topo);
+  height: calc(100vh - var(--altura-topo));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 12px;
+  background: var(--azul-noite);
+}
+
+.menu-lateral ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-lateral li + li {
+  margin-top: 4px;
+}
+
+.menu-lateral a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--raio-pequeno);
+  color: #C9D4F2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Sigla (Da, Pr, Gr…) criada pelo JavaScript: aparece só com o menu recolhido */
+.menu-lateral a::before {
+  content: attr(data-sigla);
+  display: none;
+}
+
+.menu-lateral a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.menu-lateral a[aria-current="page"] {
+  background: var(--azul-primario);
+  color: #fff;
+}
+
+.menu-rodape {
+  display: grid;
+  gap: 8px;
+}
+
+.menu-rodape button {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--raio-pequeno);
+  background: transparent;
+  color: #C9D4F2;
+  text-align: left;
+}
+
+.menu-rodape button:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Menu recolhido: a coluna fica estreita e só a sigla aparece */
+.menu-recolhido {
+  --largura-menu: 76px;
+}
+
+.menu-recolhido .menu-lateral a {
+  justify-content: center;
+  font-size: 0;
+  padding: 10px 0;
+}
+
+.menu-recolhido .menu-lateral a::before {
+  display: inline;
+  font-size: 0.95rem;
+}
+
+.menu-recolhido .menu-rodape button {
+  font-size: 0;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.menu-recolhido .menu-rodape button::before {
+  font-size: 1rem;
+}
+
+.menu-recolhido #btn-tema::before {
+  content: "◐";
+}
+
+.menu-recolhido #btn-recolher-menu::before {
+  content: "»";
+}
+
+/* Área de conteúdo */
+main#conteudo {
+  grid-area: conteudo;
+  min-width: 0;
+  padding: 28px 32px 48px;
+}
+
+main#conteudo > * + * {
+  margin-top: 24px;
+}
+
+.cabecalho-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.cabecalho-pagina h1 {
+  margin: 0;
+}
+
+.cabecalho-pagina > p {
+  margin: 0;
+  width: 100%;
+}
+
+.cabecalho-pagina > p.capacidade {
+  width: auto;
+}
+
+.cabecalho-pagina .trilha {
+  order: -1;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.acoes-pagina {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---------- 7. COMPONENTES ---------- */
+.cartao {
+  padding: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+section.cartao + section.cartao {
+  margin-top: 20px;
+}
+
+.grade-cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grade-3 {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Lista termo: valor */
+.lista-dados {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+  margin: 0;
+}
+
+.lista-dados dt {
+  color: var(--texto-suave);
+}
+
+.lista-dados dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Barras de progresso e capacidade */
+progress,
+meter {
+  width: 100%;
+  height: 10px;
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  background: var(--superficie-2);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--superficie-2);
+  border-radius: 999px;
+}
+
+progress::-webkit-progress-value {
+  background: var(--azul-primario);
+  border-radius: 999px;
+}
+
+progress::-moz-progress-bar {
+  background: var(--azul-primario);
+  border-radius: 999px;
+}
+
+meter::-webkit-meter-bar {
+  background: var(--superficie-2);
+  border: none;
+  border-radius: 999px;
+  height: 10px;
+}
+
+meter::-webkit-meter-optimum-value {
+  background: var(--azul-primario);
+  border-radius: 999px;
+}
+
+td progress {
+  width: 90px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* Tabelas */
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+.tabela caption {
+  caption-side: bottom;
+  padding: 8px;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.tabela th,
+.tabela td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+}
+
+.tabela thead th {
+  background: var(--superficie-2);
+  color: var(--azul-profundo);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tabela tbody tr:hover {
+  background: var(--superficie-2);
+}
+
+.tabela tbody tr:last-child td,
+.tabela tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.tabela th[data-ordenar] {
+  cursor: pointer;
+  user-select: none;
+}
+
+.tabela th[aria-sort="ascending"]::after {
+  content: " ▲";
+}
+
+.tabela th[aria-sort="descending"]::after {
+  content: " ▼";
+}
+
+.tabela .vazio {
+  text-align: center;
+  color: var(--texto-suave);
+  padding: 28px;
+}
+
+/* Abas de navegação (Detalhes) */
+.abas ul {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 2px solid var(--borda);
+  overflow-x: auto;
+}
+
+.abas a {
+  display: block;
+  padding: 10px 16px;
+  margin-bottom: -2px;
+  border-bottom: 3px solid transparent;
+  color: var(--texto-suave);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.abas a[aria-current="true"] {
+  color: var(--azul-primario);
+  border-bottom-color: var(--azul-primario);
+}
+
+/* Abas de filtro (botões) */
+.abas-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.abas-filtro button {
+  padding: 8px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.abas-filtro button[aria-pressed="true"] {
+  background: var(--azul-primario);
+  border-color: var(--azul-primario);
+  color: #fff;
+}
+
+/* Filtros e buscas de página */
+.filtros,
+.busca-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  padding: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+/* Os rótulos dos filtros continuam no HTML (leitor de tela lê), mas ficam ocultos na tela */
+.filtros > label,
+.busca-pagina > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.filtros input,
+.filtros select,
+.busca-pagina input {
+  width: auto;
+  flex: 1 1 180px;
+}
+
+.filtros fieldset {
+  margin: 0;
+  padding: 4px 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.filtros fieldset label {
+  margin: 0;
+}
+
+.filtros button[type="submit"],
+.busca-pagina button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie-2);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+/* Menu Exportar (details/summary) */
+.menu-exportar {
+  position: relative;
+}
+
+.menu-exportar summary {
+  list-style: none;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+  color: var(--azul-profundo);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-exportar summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-exportar summary::after {
+  content: " ▾";
+}
+
+.menu-exportar ul {
+  position: absolute;
+  right: 0;
+  z-index: 5;
+  min-width: 140px;
+  margin: 6px 0 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  box-shadow: var(--sombra);
+}
+
+.menu-exportar button {
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  text-align: left;
+  border-radius: 4px;
+}
+
+.menu-exportar button:hover {
+  background: var(--superficie-2);
+}
+
+.lista-pessoas,
+.lista-arquivos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-pessoas li,
+.lista-arquivos li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+/* Aviso flutuante (toast) criado pelo JavaScript */
+.aviso-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  max-width: 360px;
+  padding: 12px 16px;
+  border-radius: var(--raio-pequeno);
+  color: #fff;
+  background: var(--azul-noite);
+  box-shadow: var(--sombra);
+}
+
+/* ---------- 8. PÁGINAS ---------- */
+/* Projetos: cartões do modo Ícones */
+.cartao-projeto {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cartao-projeto article {
+  height: 100%;
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.cartao-projeto:hover article {
+  border-color: var(--azul-claro);
+}
+
+.cartao-projeto h3 {
+  margin: 0;
+}
+
+.cartao-projeto p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* Kanban */
+.barra-kanban {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.barra-kanban label {
+  margin: 0;
+}
+
+.barra-kanban select {
+  width: auto;
+}
+
+.nova-tarefa {
+  margin-left: auto;
+}
+
+.nova-tarefa summary {
+  list-style: none;
+}
+
+.nova-tarefa summary::-webkit-details-marker {
+  display: none;
+}
+
+.nova-tarefa[open] {
+  width: 100%;
+}
+
+.formulario-linha {
+  max-width: none;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 12px;
+}
+
+.formulario-linha label {
+  grid-row: 1;
+}
+
+.formulario-linha button {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin-top: 12px;
+}
+
+.quadro-kanban {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.coluna-kanban {
+  padding: 12px;
+  background: var(--superficie-2);
+  border-radius: var(--raio);
+}
+
+.coluna-kanban h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coluna-kanban .contador {
+  background: var(--azul-profundo);
+}
+
+html[data-tema="escuro"] .coluna-kanban .contador {
+  color: var(--azul-noite);
+}
+
+.coluna-kanban ol {
+  min-height: 120px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  border-radius: var(--raio-pequeno);
+}
+
+.cartao-tarefa {
+  padding: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  cursor: grab;
+}
+
+.cartao-tarefa h4 {
+  margin-bottom: 6px;
+  color: var(--texto);
+}
+
+.cartao-tarefa p {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.cartao-tarefa abbr {
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--azul-profundo);
+}
+
+/* Arrastar e soltar (Kanban e organograma) */
+.arrastando {
+  opacity: 0.45;
+}
+
+.zona-soltar.sobre {
+  outline: 2px dashed var(--azul-claro);
+  outline-offset: 2px;
+  background: rgba(5, 108, 242, 0.06);
+}
+
+.descricao {
+  color: var(--texto-suave);
+}
+
+/* ---------- 9. RESPONSIVO (CELULAR) ---------- */
+@media (max-width: 1000px) {
+  .formulario-linha {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  /* Moldura: o menu vai para baixo da barra superior, em linha com rolagem */
+  .pagina-interna {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "topo"
+      "menu"
+      "conteudo";
+  }
+  .barra-superior {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    position: static;
+  }
+  .busca-global {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0;
+    max-width: none;
+  }
+  .menu-lateral {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    height: auto;
+    flex-direction: row;
+    padding: 8px;
+    overflow-x: auto;
+  }
+  .menu-lateral ul {
+    display: flex;
+    gap: 4px;
+  }
+  .menu-lateral li + li {
+    margin-top: 0;
+  }
+  .menu-lateral a {
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+  .menu-rodape {
+    display: flex;
+  }
+  #btn-recolher-menu {
+    display: none;
+  }
+  main#conteudo {
+    padding: 20px 16px 40px;
+  }
+  /* Tabelas largas rolam para o lado */
+  .tabela {
+    display: block;
+    overflow-x: auto;
+  }
+  /* Formulário de nova tarefa: um campo por linha */
+  .formulario-linha {
+    grid-template-columns: 1fr;
+  }
+  .formulario-linha label {
+    grid-row: auto;
+  }
+}
+
+/* ---------- 10. IMPRESSÃO (EXPORTAR PDF) ---------- */
+@media print {
+  .barra-superior,
+  .menu-lateral,
+  .acoes-pagina,
+  .abas,
+  .filtros,
+  .abas-filtro,
+  .busca-pagina,
+  .nova-tarefa,
+  .formulario-link,
+  .como-anexar,
+  .pular-conteudo,
+  .dica {
+    display: none !important;
+  }
+  .pagina-interna {
+    display: block;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .aba-conteudo[hidden] {
+    display: block !important;
+  }
+  .cartao,
+  .tabela {
+    box-shadow: none;
+  }
+}
+
+/* ---------- 11. EQUIPE E SPRINTS EDITÁVEIS ---------- */
+/* Lista da equipe: nome à esquerda, ações à direita */
+.lista-pessoas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista-pessoas li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.lista-pessoas .acoes-pessoa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lista-pessoas select,
+.tabela input[type="date"] {
+  width: auto;
+  padding: 6px 8px;
+}
+
+/* Caixas de seleção da equipe no formulário de projeto */
+.opcoes-equipe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0 16px;
+}
+
+/* Árvore da equipe: listas dentro de listas, com linhas ligando os níveis */
+.arvore-equipe ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 28px;
+}
+
+.arvore-equipe > ul {
+  padding-left: 0;
+}
+
+.arvore-equipe li {
+  position: relative;
+  padding: 6px 0;
+}
+
+.arvore-equipe ul ul li::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 0;
+  width: 14px;
+  height: 24px;
+  border-left: 2px solid var(--borda);
+  border-bottom: 2px solid var(--borda);
+}
+
+.no-arvore {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: var(--raio-pequeno);
+  background: var(--azul-primario);
+  color: #fff;
+  font-weight: 600;
+}
+
+.no-arvore a {
+  color: inherit;
+}
+
+.no-arvore.no-grupo {
+  background: var(--azul-profundo);
+}
+
+.no-arvore.no-sem-grupo {
+  background: var(--superficie-2);
+  color: var(--texto);
+  border: 1px dashed var(--borda);
+}
+
+.arvore-equipe .pessoa-arvore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.arvore-equipe .acoes-pessoa {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 8px;
+}
+
+.arvore-equipe select,
+.arvore-equipe .btn {
+  width: auto;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+}
+
+/* ---------- 12. KANBAN COM APROVAÇÃO ---------- */
+/* Coluna "Pendente de aprovação" com fundo âmbar claro: chama a atenção de quem aprova */
+.coluna-aprovacao {
+  background: #FFF7E6;
+  border: 1px dashed #E0A100;
+}
+
+html[data-tema="escuro"] .coluna-aprovacao {
+  background: #2A2310;
+}
+
+.cartao-pendente {
+  border-left: 4px solid #E0A100;
+}
+
+.prioridade-aprovacao {
+  background: #FFE9B8;
+  color: #6B4A00;
+}
+
+/* Botões Aprovar / Devolver dentro do cartão */
+.acoes-aprovacao {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.btn-pequeno {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+/* ---------- 13. ARQUIVOS: LINKS DO DRIVE POR SPRINT ---------- */
+/* Caixa que explica como anexar (passo a passo do Drive) */
+.como-anexar {
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--azul-primario);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie-2);
+}
+
+.como-anexar p {
+  margin: 0 0 6px;
+}
+
+.como-anexar ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.como-anexar li {
+  margin-bottom: 4px;
+}
+
+/* Uma "sanfona" (<details>) por sprint */
+.sprints-arquivos {
+  display: grid;
+  gap: 10px;
+}
+
+.sprint-arquivos {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+}
+
+.sprint-arquivos summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.sprint-arquivos summary span {
+  color: var(--texto-suave);
+}
+
+.sprint-arquivos[open] summary {
+  border-bottom: 1px solid var(--borda);
+}
+
+.selo-atual {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--azul-primario) !important;
+  background: rgba(5, 64, 242, 0.1);
+}
+
+.qtd-links {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+.sprint-arquivos .lista-arquivos {
+  padding: 4px 16px;
+}
+
+.sprint-arquivos .lista-arquivos li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sprint-arquivos .lista-arquivos li small {
+  color: var(--texto-suave);
+}
+
+.sprint-arquivos .lista-arquivos li .btn {
+  margin-left: auto;
+}
+
+.sprint-arquivos .lista-arquivos .vazio {
+  color: var(--texto-suave);
+}
+
+/* Formulário: nome + link + botão na mesma linha (quebra no celular) */
+.formulario-link {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  column-gap: 10px;
+  row-gap: 4px;
+  align-items: end;
+  padding: 12px 16px 16px;
+}
+
+.formulario-link label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.formulario-link button {
+  grid-row: 2;
+}
+
+@media (max-width: 720px) {
+  .formulario-link {
+    grid-template-columns: 1fr;
+    grid-auto-flow: row;
+  }
+  .formulario-link button {
+    grid-row: auto;
+  }
+}
+
+/* ---------- "SÓ OS MEUS" (Líder de PMO e Mentor) ---------- */
+/* Fica acima das outras abas, com um respiro embaixo */
+.visao-minha {
+  margin-bottom: 12px;
+}

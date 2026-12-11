@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  modelo.html — MOLDURA COMUM DAS TELAS INTERNAS
+  Não é uma página do sistema: é o "molde" que você copia para criar
+  qualquer tela interna (Dashboard, Projetos, Grupos...).
+  Passo a passo para usar:
+    1. Copie este arquivo e renomeie (ex.: grupos.html).
+    2. Troque o texto da tag <title>.
+    3. No menu lateral, mova o aria-current="page" para o item da nova tela.
+    4. Troque o <h1> e escreva o conteúdo dentro de <main>.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nome da página · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 1. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/base-e-acesso.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="grupos.html">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html">Cadastros</a></li>
+      <li><a href="notificacoes.html">Notificações</a></li>
+      <li><a href="configuracoes.html">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <header class="cabecalho-pagina">
+      <h1>Nome da página</h1>
+      <!-- Ações principais ficam à direita do título (ex.: + Criar, Exportar). -->
+      <div class="acoes-pagina">
+        <a class="btn btn-primario" href="#">+ Ação principal</a>
+      </div>
+    </header>
+
+    <!-- Abaixo do cabeçalho: abas e filtros (quando houver) e depois o conteúdo. -->
+    <section aria-labelledby="titulo-secao">
+      <h2 id="titulo-secao">Seção de exemplo</h2>
+      <p>Conteúdo da página.</p>
+    </section>
+  </main>
+
+</body>
+</html>

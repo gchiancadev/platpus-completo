@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!--
+  projeto-form.html — CRIAR OU EDITAR PROJETO (Página 3, modal)
+  O mesmo formulário serve para criar e para editar.
+  Para editar, o link chega com ?id=1798 e o JavaScript preenche os campos.
+  Moldura (barra superior + menu) copiada do modelo.html.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novo projeto · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 2. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/projetos.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna" data-pagina="projeto-form">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+      <li><a href="grupos.html">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html">Cadastros</a></li>
+      <li><a href="notificacoes.html">Notificações</a></li>
+      <li><a href="configuracoes.html">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <header class="cabecalho-pagina">
+      <h1 id="titulo-form">Novo projeto</h1>
+      <div class="acoes-pagina">
+        <a class="btn btn-secundario" href="projetos.html">Fechar</a>
+      </div>
+    </header>
+
+    <form id="form-projeto" class="formulario" method="post">
+      <p class="legenda-obrigatorio">Campos com * são obrigatórios.</p>
+      <!-- Guarda o id quando o formulário está editando um projeto -->
+      <input type="hidden" id="proj-id" name="id">
+
+      <!-- BLOCO 1: nome obrigatório -->
+      <label for="proj-nome">Nome do projeto *</label>
+      <input type="text" id="proj-nome" name="nome" placeholder="Ex.: Painel de estágios" required>
+
+      <!-- BLOCO 2: setor em LISTA (não texto livre) e datas em CALENDÁRIO (type="date").
+           As opções de setor vêm do banco: cadastre em Cadastros → Cadastro de setores. -->
+      <label for="proj-setor">Setor *</label>
+      <select id="proj-setor" name="setor" aria-describedby="ajuda-setor" required>
+        <option value="" disabled selected>Selecionar</option>
+      </select>
+      <small id="ajuda-setor">
+        Não achou o setor? Ele é cadastrado em <a href="pessoas.html#cad-setores">Cadastros → Cadastro de setores</a>
+        (Mentor ou Líder de PMO).
+      </small>
+
+      <label for="proj-inicio">Início *</label>
+      <input type="date" id="proj-inicio" name="inicio" required>
+
+      <label for="proj-prazo">Prazo de entrega *</label>
+      <input type="date" id="proj-prazo" name="prazo" required>
+
+      <!-- BLOCO 3: as TRÊS pessoas responsáveis pelo projeto.
+           • Gestor PMO responsável: quem cria sendo Gestor PMO fica responsável
+             automaticamente (o campo vem travado com o nome dele).
+             Líder de PMO e Mentor escolhem o Gestor PMO.
+           • Líder de PMO e Mentor de Projetos: sempre pedidos ao cadastrar. -->
+      <label for="proj-gestor">Gestor PMO responsável *</label>
+      <select id="proj-gestor" name="gestor"
+              aria-describedby="ajuda-gestor" required>
+        <option value="" disabled selected>Selecione</option>
+      </select>
+      <small id="ajuda-gestor">
+        Gestor PMO que cria o projeto fica responsável por ele automaticamente.
+        Só o Gestor PMO responsável (além dos Líderes de PMO e Mentores) vê este projeto.
+      </small>
+
+      <label for="proj-lider-pmo">Líder de PMO *</label>
+      <select id="proj-lider-pmo" name="liderPmo" required>
+        <option value="" disabled selected>Selecione</option>
+      </select>
+
+      <label for="proj-mentor">Mentor de Projetos *</label>
+      <select id="proj-mentor" name="mentor" required>
+        <option value="" disabled selected>Selecione</option>
+      </select>
+
+      <!-- A equipe NÃO é escolhida aqui: primeiro cria o projeto, depois cria o
+           grupo (Grupos → + Grupo) e liga o grupo ao projeto. Se o grupo já
+           existe e está livre, dá para ligar aqui mesmo. -->
+      <label for="proj-grupo">Grupo (opcional)</label>
+      <select id="proj-grupo" name="grupo" aria-describedby="ajuda-grupo">
+        <option value="" selected>Sem grupo por enquanto</option>
+      </select>
+      <small id="ajuda-grupo">
+        A equipe entra pelo grupo: crie o grupo em <a href="grupo-form.html">Grupos → + Grupo</a> e escolha este projeto nele.
+      </small>
+
+      <!-- type="url" = o navegador já confere se é um endereço de internet -->
+      <label for="proj-pasta">Pasta do projeto no Google Drive</label>
+      <input type="url" id="proj-pasta" name="pastaDrive" placeholder="https://drive.google.com/drive/folders/..."
+             aria-describedby="ajuda-pasta">
+      <small id="ajuda-pasta">
+        Os arquivos do projeto ficam nesta pasta. Na aba Arquivos, cada pessoa cola o link do arquivo na sprint certa.
+      </small>
+
+      <!-- <textarea> = texto de várias linhas. rows define a altura inicial. -->
+      <label for="proj-descricao">Descrição</label>
+      <textarea id="proj-descricao" name="descricao" rows="4"
+                placeholder="Objetivo e entregas principais"></textarea>
+
+      <!-- BLOCO 4: Cancelar (secundário) e Criar (primário). Cancelar NÃO é vermelho:
+           vermelho é cor de status Crítico. -->
+      <div class="acoes-formulario">
+        <a class="btn btn-secundario" href="projetos.html">Cancelar</a>
+        <button class="btn btn-primario" type="submit" id="btn-salvar">Criar projeto</button>
+      </div>
+      <p id="erro-form" class="mensagem mensagem-erro" role="alert" hidden></p>
+    </form>
+  </main>
+
+</body>
+</html>

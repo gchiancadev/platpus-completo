@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  notificacoes.html — NOTIFICAÇÕES (Página 6)
+  Os alertas que pedem ação. Daqui saem os avisos de prazo do Dashboard.
+  Moldura (barra superior + menu) copiada do modelo.html.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notificações · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 1. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/base-e-acesso.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna" data-pagina="notificacoes">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="grupos.html">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html">Cadastros</a></li>
+      <li><a href="notificacoes.html" aria-current="page">Notificações</a></li>
+      <li><a href="configuracoes.html">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <!-- BLOCO 4: Marcar todas como lidas -->
+    <header class="cabecalho-pagina">
+      <h1>Notificações</h1>
+      <div class="acoes-pagina">
+        <button class="btn btn-secundario" type="button" id="btn-marcar-lidas">Marcar todas como lidas</button>
+      </div>
+    </header>
+
+    <!-- BLOCO 1: abas por tipo -->
+    <div class="abas-filtro" role="group" aria-label="Filtrar por tipo">
+      <button type="button" aria-pressed="true" data-filtro="todas">Todas</button>
+      <button type="button" aria-pressed="false" data-filtro="prazo">Prazos</button>
+      <button type="button" aria-pressed="false" data-filtro="alocacao">Alocações</button>
+      <button type="button" aria-pressed="false" data-filtro="arquivo">Arquivos</button>
+      <button type="button" aria-pressed="false" data-filtro="sprint">Sprints</button>
+      <button type="button" aria-pressed="false" data-filtro="kanban">Kanban</button>
+    </div>
+
+    <!-- BLOCO 2 e 3: lista de notificações, a mais recente primeiro.
+         A classe "nao-lida" vai ganhar a faixa azul no CSS. O texto "Não lida" garante
+         que a informação não dependa só da cor. -->
+    <ol class="lista-notificacoes" id="lista-notificacoes">
+      <li class="notificacao nao-lida" data-tipo="prazo">
+        <span class="tipo tipo-prazo">Prazo</span>
+        <a href="projeto-detalhe.html">Projeto #1798 vence em 2 dias</a>
+        <time datetime="2026-11-23T16:50">há 1 h</time>
+        <span class="marcador-lida">Não lida</span>
+      </li>
+      <li class="notificacao nao-lida" data-tipo="prazo">
+        <span class="tipo status-critico">Crítico</span>
+        <a href="projeto-detalhe.html">Projeto #1795 passou a Crítico</a>
+        <time datetime="2026-11-23T14:50">há 3 h</time>
+        <span class="marcador-lida">Não lida</span>
+      </li>
+      <li class="notificacao" data-tipo="alocacao">
+        <span class="tipo tipo-alocacao">Alocação</span>
+        <a href="grupo-detalhe.html">Você entrou no Grupo B</a>
+        <time datetime="2026-11-22">ontem</time>
+      </li>
+      <li class="notificacao" data-tipo="arquivo">
+        <span class="tipo tipo-arquivo">Arquivo</span>
+        <a href="projeto-detalhe.html#arquivos">Novo arquivo na Sprint 2 do projeto #1802</a>
+        <time datetime="2026-11-22">ontem</time>
+      </li>
+    </ol>
+
+    <p class="dica">Faixa azul = não lida · clique abre o item. O Estagiário vê só os avisos do seu projeto.</p>
+  </main>
+
+</body>
+</html>

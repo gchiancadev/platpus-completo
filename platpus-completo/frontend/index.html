@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  index.html — LOGIN (Página 1)
+  Por que "index.html"? Porque é o nome que o navegador e os servidores
+  abrem primeiro quando alguém acessa a pasta do site. A porta de entrada
+  da PlatPlus + é o login, então o login é o index.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acessar · PlatPlus +</title>
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 1. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/base-e-acesso.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-login" data-pagina="index">
+
+  <main class="login">
+
+    <!-- BLOCO 1 e 2: marca e imagem institucional (lado esquerdo da tela) -->
+    <section class="login-marca" aria-label="Apresentação da PlatPlus +">
+      <!-- alt="" porque o nome já aparece no <h1> logo abaixo: a imagem é decorativa. -->
+      <img class="login-logo" src="img/logo-plastplus.png" alt="" width="64" height="64">
+      <h1>PlatPlus +</h1>
+      <p>ENIAC · Departamento de Estágio e PMO</p>
+      <!-- Aqui o alt é obrigatório: a foto passa uma informação (é a ENIAC). -->
+      <img class="login-foto" src="img/fachada-eniac.jpg" alt="Fachada da ENIAC">
+    </section>
+
+    <!-- BLOCO 3, 4 e 5: formulário de acesso (lado direito) -->
+    <section class="login-formulario" aria-labelledby="titulo-acesso">
+      <h2 id="titulo-acesso">Acessar a plataforma</h2>
+
+      <!--
+        method="post": login e senha NUNCA devem ir na barra de endereço (o que aconteceria com "get").
+        Sem action por enquanto: na fase do JavaScript vamos verificar os dados e levar ao dashboard.html.
+      -->
+      <!-- Aviso que aparece enquanto o Supabase não estiver configurado -->
+      <p id="aviso-modo" class="mensagem mensagem-info" hidden></p>
+
+      <form id="form-login" method="post">
+
+        <!-- BLOCO 3: um campo só aceita RA, matrícula ou e-mail. Por isso type="text" (e não "password"!). -->
+        <label for="usuario">RA, matrícula ou e-mail</label>
+        <input type="text" id="usuario" name="usuario"
+               placeholder="000000 ou nome@eniac.edu.br"
+               autocomplete="username" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha"
+               placeholder="Sua senha"
+               autocomplete="current-password" required>
+
+        <!-- "Mostrar senha": o JavaScript vai trocar o type do campo de "password" para "text". -->
+        <label class="opcao">
+          <input type="checkbox" id="mostrar-senha"> Mostrar senha
+        </label>
+
+        <!-- BLOCO 4: mensagem de erro. Fica escondida (hidden) até o JavaScript precisar dela.
+             role="alert" faz o leitor de tela anunciar a mensagem quando ela aparecer. -->
+        <p id="erro-login" class="mensagem mensagem-erro" role="alert" hidden>
+          Usuário ou senha incorretos.
+        </p>
+
+        <!-- Só UM botão de envio. Os outros caminhos são links, porque levam a outras páginas. -->
+        <button class="btn btn-primario" type="submit">Entrar</button>
+      </form>
+
+      <!-- BLOCO 5: caminhos alternativos -->
+      <p class="links-login">
+        <a href="recuperar-senha.html">Esqueci minha senha</a>
+        <a href="cadastro.html">Criar acesso</a>
+      </p>
+    </section>
+
+  </main>
+
+  <!-- BLOCO 6: rodapé. <footer> é a tag certa para rodapé (antes era uma <section>). -->
+  <footer class="rodape-login">
+    <p>ENIAC · Equipe de Desenvolvedores 2026 · Guarulhos – SP</p>
+  </footer>
+
+</body>
+</html>

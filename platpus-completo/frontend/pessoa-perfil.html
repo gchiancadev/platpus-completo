@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  pessoa-perfil.html — PERFIL DA PESSOA (Página 5)
+  Abre ao clicar numa linha da tabela de Pessoas.
+  Moldura (barra superior + menu) copiada do modelo.html.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil de Ana Beatriz · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 3. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/equipes-e-pessoas.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna" data-pagina="pessoa-perfil">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="grupos.html">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html" aria-current="page">Cadastros</a></li>
+      <li><a href="notificacoes.html">Notificações</a></li>
+      <li><a href="configuracoes.html">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <header class="cabecalho-pagina">
+      <p class="trilha"><a href="pessoas.html">Cadastros</a> / <span id="pes-trilha">—</span></p>
+      <h1 id="pes-nome">Carregando…</h1>
+      <p id="pes-subtitulo"></p>
+      <div class="acoes-pagina">
+        <a class="btn btn-secundario" id="link-editar" href="pessoa-form.html" data-papel="coordenador gestor">Editar</a>
+      </div>
+    </header>
+
+    <section class="cartao" aria-labelledby="titulo-dados">
+      <h2 id="titulo-dados">Dados</h2>
+      <dl class="lista-dados">
+        <dt>RA ou matrícula</dt><dd id="pes-ra">—</dd>
+        <dt>E-mail</dt><dd id="pes-email">—</dd>
+        <dt>Cargo</dt><dd id="pes-papel">—</dd>
+        <dt>Turno</dt><dd id="pes-turno">—</dd>
+        <dt>Área</dt><dd id="pes-area">—</dd>
+        <dt>Título</dt><dd id="pes-titulo">—</dd>
+      </dl>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-grupo-atual">
+      <h2 id="titulo-grupo-atual">Grupo atual</h2>
+      <p id="pes-grupo">Sem grupo.</p>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-projetos-pessoa">
+      <h2 id="titulo-projetos-pessoa">Projetos</h2>
+      <ul id="pes-projetos"></ul>
+    </section>
+  </main>
+
+</body>
+</html>

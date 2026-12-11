@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!--
+  pessoa-form.html — CADASTRAR INTEGRANTE (Página 5, modal)
+  Moldura (barra superior + menu) copiada do modelo.html.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar integrante · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 3. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/equipes-e-pessoas.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna" data-pagina="pessoa-form">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="grupos.html">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html" aria-current="page">Cadastros</a></li>
+      <li><a href="notificacoes.html">Notificações</a></li>
+      <li><a href="configuracoes.html">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <header class="cabecalho-pagina">
+      <h1 id="titulo-form">Cadastrar integrante</h1>
+      <div class="acoes-pagina">
+        <a class="btn btn-secundario" href="pessoas.html">Fechar</a>
+      </div>
+    </header>
+
+    <!-- Mesmos campos do "Criar acesso", mas aqui é o Gestor/Mentor que cadastra outra pessoa. -->
+    <form id="form-pessoa" class="formulario" method="post">
+      <p class="legenda-obrigatorio">Campos com * são obrigatórios.</p>
+      <input type="hidden" id="pes-id" name="id">
+
+      <label for="pes-nome">Nome completo *</label>
+      <input type="text" id="pes-nome" name="nome" required>
+
+      <label for="pes-ra">RA ou matrícula *</label>
+      <input type="text" id="pes-ra" name="ra" inputmode="numeric" required>
+
+      <label for="pes-email">E-mail institucional *</label>
+      <input type="email" id="pes-email" name="email"
+             placeholder="nome@eniac.edu.br" pattern=".+@eniac\.(edu\.)?br" required>
+
+      <!-- Senha de acesso: só ao CADASTRAR (na edição o JavaScript esconde).
+           Em branco = senha padrão (config.js). A pessoa troca no 1º acesso. -->
+      <div id="bloco-senha">
+        <label for="pes-senha">Senha de acesso</label>
+        <input type="text" id="pes-senha" name="senha" minlength="8"
+               autocomplete="new-password" aria-describedby="ajuda-senha">
+        <small id="ajuda-senha">
+          Deixe em branco para usar a senha padrão <strong id="senha-padrao">PlatPlus</strong>.
+          A pessoa entra com o RA e esta senha, e troca no primeiro acesso.
+        </small>
+      </div>
+
+      <label for="pes-papel">Cargo *</label>
+      <select id="pes-papel" name="papel" required>
+        <option value="" disabled selected>Selecionar</option>
+        <option value="coordenador">Mentor de Projetos</option>
+        <option value="gestor_geral">Líder de PMO</option>
+        <option value="gestor">Gestor PMO</option>
+        <option value="colaborador">Estagiário</option>
+      </select>
+
+      <!-- Projeto: obrigatório para Estagiário (define o que ele enxerga).
+           O JavaScript lista só os projetos que quem cadastra pode ver. -->
+      <label for="pes-projeto">Projeto (obrigatório para Estagiário)</label>
+      <select id="pes-projeto" name="projeto" aria-describedby="ajuda-projeto">
+        <option value="" selected>Sem projeto</option>
+      </select>
+      <small id="ajuda-projeto">
+        O Estagiário só vê os projetos em que está e as pessoas do seu grupo.
+      </small>
+
+      <label for="pes-grupo">Grupo</label>
+      <select id="pes-grupo" name="grupo">
+        <option value="" selected>Sem grupo</option>
+      </select>
+
+      <!-- TURNO da pessoa: hora em que ela entra e sai. Obrigatório para Estagiário.
+           O turno do GRUPO é calculado com estes horários (o primeiro que entra
+           e o último que sai). type="time" mostra um relógio para escolher. -->
+      <fieldset class="turno-pessoa">
+        <legend>Turno</legend>
+        <div class="linha-turno">
+          <div>
+            <label for="pes-turno-inicio">Entrada</label>
+            <input type="time" id="pes-turno-inicio" name="turnoInicio">
+          </div>
+          <div>
+            <label for="pes-turno-fim">Saída</label>
+            <input type="time" id="pes-turno-fim" name="turnoFim">
+          </div>
+        </div>
+        <small>Obrigatório para Estagiário. O turno do grupo vai da entrada mais cedo à saída mais tarde dos integrantes.</small>
+      </fieldset>
+
+      <div class="acoes-formulario">
+        <a class="btn btn-secundario" href="pessoas.html">Cancelar</a>
+        <button class="btn btn-primario" type="submit" id="btn-salvar">Cadastrar</button>
+      </div>
+    </form>
+  </main>
+
+</body>
+</html>

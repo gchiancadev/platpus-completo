@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!--
+  cadastro.html — CRIAR ACESSO (Página 1, modal do login)
+  No Figma é um modal (janela por cima do login). Em HTML puro fazemos
+  como página separada; na fase do JavaScript podemos transformar em <dialog>.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar acesso · PlatPlus +</title>
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 1. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/base-e-acesso.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-acesso" data-pagina="cadastro">
+
+  <main class="cartao-acesso">
+    <header>
+      <a class="marca" href="index.html">PlatPlus +</a>
+      <h1>Criar acesso</h1>
+      <p>Cadastre-se para acompanhar os projetos e grupos do Departamento de Estágio da ENIAC.</p>
+    </header>
+
+    <!-- Agora TODOS os campos estão dentro de um <form>. Sem form, o botão não envia nada. -->
+    <form id="form-cadastro" method="post">
+
+      <!-- Grupo 1: quem é você -->
+      <fieldset>
+        <legend>Seus dados</legend>
+
+        <label for="cad-nome">Nome completo *</label>
+        <input type="text" id="cad-nome" name="nome" autocomplete="name" required>
+
+        <label for="cad-ra">RA ou matrícula *</label>
+        <!-- inputmode="numeric" abre o teclado de números no celular. -->
+        <input type="text" id="cad-ra" name="ra" inputmode="numeric" required>
+
+        <!-- type="email" já confere se tem @. O pattern exige o domínio da ENIAC.
+             Aceita: nome@eniac.edu.br  ou  nome@eniac.br -->
+        <label for="cad-email">E-mail institucional *</label>
+        <input type="email" id="cad-email" name="email"
+               placeholder="nome@eniac.edu.br"
+               pattern=".+@eniac\.(edu\.)?br"
+               aria-describedby="ajuda-email" required>
+        <small id="ajuda-email">Use o e-mail @eniac.edu.br ou @eniac.br.</small>
+      </fieldset>
+
+      <!-- Grupo 2: papel na plataforma -->
+      <fieldset>
+        <legend>Papel na plataforma</legend>
+
+        <label for="cad-cargo">Cargo *</label>
+        <select id="cad-cargo" name="cargo" aria-describedby="ajuda-cargo" required>
+          <!-- Primeira opção vazia: obriga a pessoa a escolher de verdade. -->
+          <option value="" disabled selected>Selecione</option>
+          <option value="coordenador">Mentor de Projetos</option>
+          <option value="gestor_geral">Líder de PMO</option>
+          <option value="gestor">Gestor PMO</option>
+          <option value="colaborador">Estagiário</option>
+        </select>
+        <small id="ajuda-cargo">
+          Todo cadastro precisa de aprovação.
+          Estagiário: aprovado pelo Gestor PMO (ou acima), já em um projeto.
+          Gestor PMO: aprovado pelo Líder de PMO ou pelo Mentor.
+          Líder de PMO: aprovado pelo Mentor. Mentor: aprovado por outro Mentor.
+        </small>
+
+        <label for="cad-area">Área de atuação</label>
+        <select id="cad-area" name="area">
+          <option value="" selected>Ainda não sei</option>
+          <option value="banco-de-dados">Banco de Dados</option>
+          <option value="backend">Back-end</option>
+          <option value="frontend">Front-end</option>
+          <option value="design">Design</option>
+        </select>
+
+        <!-- TURNO da pessoa: hora em que ela entra e sai. Obrigatório para Estagiário.
+           O turno do GRUPO é calculado com estes horários (o primeiro que entra
+           e o último que sai). type="time" mostra um relógio para escolher. -->
+      <fieldset class="turno-pessoa">
+        <legend>Turno</legend>
+        <div class="linha-turno">
+          <div>
+            <label for="cad-turno-inicio">Entrada</label>
+            <input type="time" id="cad-turno-inicio" name="turnoInicio">
+          </div>
+          <div>
+            <label for="cad-turno-fim">Saída</label>
+            <input type="time" id="cad-turno-fim" name="turnoFim">
+          </div>
+        </div>
+        <small>Obrigatório para Estagiário. O turno do grupo vai da entrada mais cedo à saída mais tarde dos integrantes.</small>
+      </fieldset>
+
+        <!-- O "Título" é uma ideia da equipe: um apelido de engajamento para os PMOs. Opcional. -->
+        <label for="cad-titulo">Título (opcional)</label>
+        <input type="text" id="cad-titulo" name="titulo" maxlength="30"
+               aria-describedby="ajuda-titulo">
+        <small id="ajuda-titulo">Um apelido ligado ao seu jeito de trabalhar. Ex.: "Guardião dos Prazos".</small>
+      </fieldset>
+
+      <!-- Grupo 3: senha -->
+      <fieldset>
+        <legend>Senha</legend>
+
+        <label for="cad-senha">Senha *</label>
+        <input type="password" id="cad-senha" name="senha"
+               minlength="8" autocomplete="new-password"
+               aria-describedby="regra-senha" required>
+        <small id="regra-senha">Mínimo de 8 caracteres.</small>
+
+        <label for="cad-senha2">Confirmar senha *</label>
+        <input type="password" id="cad-senha2" name="confirmar-senha"
+               minlength="8" autocomplete="new-password" required>
+      </fieldset>
+
+      <p class="legenda-obrigatorio">* Campos obrigatórios</p>
+
+      <!-- Ações: Cancelar é secundário (link de volta), Criar acesso é o principal (envia). -->
+      <div class="acoes-formulario">
+        <a class="btn btn-secundario" href="index.html">Cancelar</a>
+        <button class="btn btn-primario" type="submit">Criar acesso</button>
+      </div>
+
+      <!-- Mensagem de sucesso, escondida até o JavaScript mostrar. -->
+      <p id="erro-cadastro" class="mensagem mensagem-erro" role="alert" hidden></p>
+      <p id="sucesso-cadastro" class="mensagem mensagem-sucesso" role="status" hidden>
+        Cadastro enviado. Aguarde a aprovação para conseguir entrar.
+      </p>
+    </form>
+  </main>
+
+</body>
+</html>

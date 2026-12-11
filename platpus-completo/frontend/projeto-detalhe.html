@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!--
+  projeto-detalhe.html — DETALHE DO PROJETO + KANBAN (Página 3)
+  Cada aba é uma <section> com id. Os links das abas levam até ela (#id).
+  Na fase do JavaScript, só a aba clicada fica visível.
+  Moldura (barra superior + menu) copiada do modelo.html.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeto #1798 · PlatPlus +</title>
+  <!-- Já ligamos o CSS e o JavaScript, mesmo vazios. Na fase 2 e 3 é só escrever neles. -->
+  <link rel="icon" href="img/logo-plastplus.png">
+  <!-- Estilo desta página: arquivo da Pessoa 2. Cada pessoa cuida do seu próprio CSS. -->
+  <link rel="stylesheet" href="css/projetos.css">
+  <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
+       defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/dados-exemplo.js" defer></script>
+  <script src="js/banco.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body class="pagina-interna" data-pagina="projeto-detalhe">
+
+  <!-- Atalho de acessibilidade: quem navega pelo teclado pula o menu e vai direto ao conteúdo. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ================= MOLDURA 1: BARRA SUPERIOR ================= -->
+  <header class="barra-superior">
+    <!-- Logo + nome. O alt fica vazio porque o nome "PlatPlus +" já está escrito ao lado. -->
+    <a class="marca" href="dashboard.html">
+      <img src="img/logo-plastplus.png" alt="" width="32" height="32">
+      <span>PlatPlus +</span>
+    </a>
+
+    <!-- Busca global: role="search" avisa aos leitores de tela que este formulário é uma busca. -->
+    <form class="busca-global" role="search" action="projetos.html" method="get">
+      <label for="busca-global">Buscar em toda a plataforma</label>
+      <input type="search" id="busca-global" name="q" placeholder="ID, aluno ou projeto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Alertas com contador e avatar (iniciais) do usuário logado. -->
+    <a class="alertas" href="notificacoes.html">Alertas <span class="contador" id="contador-alertas">0</span></a>
+    <a class="avatar" id="avatar" href="configuracoes.html" title="Meu perfil">--</a>
+  </header>
+
+  <!-- ================= MOLDURA 2: MENU LATERAL ================= -->
+  <!-- aria-label dá um nome ao menu. Atenção à grafia: é ARIA, não "arial". -->
+  <nav class="menu-lateral" aria-label="Menu principal">
+    <ul>
+      <!-- aria-current="page" marca a página em que o usuário está. O CSS vai pintá-la de azul. -->
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+      <li><a href="grupos.html">Grupos</a></li>
+      <li data-papel="coordenador gestor"><a href="pessoas.html">Cadastros</a></li>
+      <li><a href="notificacoes.html">Notificações</a></li>
+      <li><a href="configuracoes.html">Configurações</a></li>
+    </ul>
+
+    <!-- Rodapé do menu: atalho de tema e botão de recolher. Funcionam só depois do JavaScript. -->
+    <div class="menu-rodape">
+      <button type="button" id="btn-tema">Alternar tema</button>
+      <button type="button" id="btn-recolher-menu" aria-expanded="true">Recolher menu</button>
+    </div>
+  </nav>
+
+  <!-- ================= MOLDURA 3: CONTEÚDO DA PÁGINA ================= -->
+  <!-- Só existe UM <main> por página. O id="conteudo" é o destino do link "Pular para o conteúdo". -->
+  <main id="conteudo">
+    <!-- BLOCO 1: cabeçalho. Os textos com "—" são preenchidos pelo JavaScript
+         a partir do projeto indicado na URL (projeto-detalhe.html?id=...). -->
+    <header class="cabecalho-pagina">
+      <p class="trilha"><a href="projetos.html">Projetos</a> / <span id="proj-trilha">—</span></p>
+      <h1><span id="proj-nome">Carregando…</span> <small id="proj-codigo"></small></h1>
+      <span class="status" id="proj-status">—</span>
+      <div class="acoes-pagina">
+        <a class="btn btn-secundario" id="link-editar" href="projeto-form.html" data-papel="coordenador gestor">Editar</a>
+        <details class="menu-exportar">
+          <summary>Exportar</summary>
+          <ul>
+            <li><button type="button" data-formato="pdf">PDF</button></li>
+            <li><button type="button" data-formato="png">PNG</button></li>
+            <li><button type="button" data-formato="csv">CSV</button></li>
+          </ul>
+        </details>
+      </div>
+    </header>
+
+    <!-- BLOCO 2: abas. Cada link aponta para o id de uma <section> desta página. -->
+    <nav class="abas" aria-label="Seções do projeto">
+      <ul>
+        <li><a href="#visao-geral" aria-current="true">Visão geral</a></li>
+        <li><a href="#sprints">Sprints</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#kanban">Kanban</a></li>
+        <li><a href="#arquivos">Arquivos</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== ABA 1: VISÃO GERAL ===== -->
+    <section id="visao-geral" class="aba-conteudo" aria-labelledby="titulo-visao">
+      <h2 id="titulo-visao">Visão geral</h2>
+      <div class="grade-cartoes grade-3">
+        <article class="cartao">
+          <h3>Progresso</h3>
+          <progress id="proj-progresso" value="0" max="100">0%</progress>
+          <p><strong id="proj-progresso-texto">0%</strong> · <span id="proj-sprint-atual">—</span></p>
+          <!-- Contagem de TODAS as tarefas do projeto, por coluna do Kanban.
+               O JavaScript recalcula sempre que uma tarefa é criada ou movida. -->
+          <dl class="lista-dados">
+            <dt>Total de tarefas</dt><dd id="tot-tarefas">0</dd>
+            <dt>A fazer</dt><dd id="tot-a-fazer">0</dd>
+            <dt>Iniciado</dt><dd id="tot-iniciado">0</dd>
+            <dt>Pendente de aprovação</dt><dd id="tot-pendente-aprovacao">0</dd>
+            <dt>Concluídas</dt><dd id="tot-concluido">0</dd>
+          </dl>
+        </article>
+
+        <article class="cartao">
+          <h3>Saúde da <span id="saude-titulo">sprint atual</span></h3>
+          <dl class="lista-dados">
+            <dt>Tarefas na sprint</dt><dd id="saude-total">0</dd>
+            <dt>Entregues</dt><dd id="saude-entregues">0</dd>
+            <dt>Atrasadas</dt><dd id="saude-atrasadas">0</dd>
+            <dt>No prazo</dt><dd id="saude-prazo">0</dd>
+          </dl>
+        </article>
+
+        <article class="cartao">
+          <h3>Detalhes</h3>
+          <dl class="lista-dados">
+            <dt>Início</dt><dd id="det-inicio">—</dd>
+            <dt>Entrega</dt><dd id="det-prazo">—</dd>
+            <dt>Gestor PMO</dt><dd id="det-responsavel">—</dd>
+            <dt>Líder de PMO</dt><dd id="det-lider-pmo">—</dd>
+            <dt>Mentor</dt><dd id="det-mentor">—</dd>
+            <dt>Setor</dt><dd id="det-setor">—</dd>
+            <dt>Grupo</dt><dd id="det-grupo">—</dd>
+            <dt>Turno</dt><dd id="det-turno">—</dd>
+            <dt>Integrantes</dt><dd id="det-integrantes">0</dd>
+          </dl>
+        </article>
+      </div>
+      <p id="det-descricao" class="descricao"></p>
+    </section>
+
+    <!-- ===== ABA 2: SPRINTS ===== -->
+    <section id="sprints" class="aba-conteudo" aria-labelledby="titulo-sprints">
+      <h2 id="titulo-sprints">Sprints</h2>
+      <!-- Mentor e Líder de PMO PMO: as datas viram campos editáveis (o JavaScript cria).
+           Estagiário: só lê a tabela. -->
+      <p class="dica" data-papel="coordenador gestor">
+        Ajuste as datas e clique em <strong>Salvar datas</strong>. Uma sprint não pode
+        começar antes de a anterior terminar.
+      </p>
+      <form id="form-sprints">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th scope="col">Sprint</th>
+            <th scope="col">Período</th>
+            <th scope="col">Status</th>
+            <th scope="col">Entregues</th>
+            <th scope="col">Atrasadas</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-sprints"></tbody>
+      </table>
+      <div class="acoes-formulario" data-papel="coordenador gestor">
+        <button class="btn btn-secundario" type="button" id="btn-nova-sprint">+ Adicionar sprint</button>
+        <button class="btn btn-primario" type="submit" id="btn-salvar-sprints">Salvar datas</button>
+      </div>
+      </form>
+    </section>
+
+    <!-- ===== ABA 3: EQUIPE ===== -->
+    <section id="equipe" class="aba-conteudo" aria-labelledby="titulo-equipe">
+      <h2 id="titulo-equipe">Equipe</h2>
+      <!-- Equipe em ÁRVORE: projeto → Gestor líder → grupo (líder e integrantes)
+           → pessoas do projeto ainda sem grupo. O JavaScript monta a árvore a partir
+           dos dados: mudou o grupo, a árvore já vem atualizada.
+           Mentor e Líder de PMO PMO adicionam, movem e removem pessoas. -->
+      <form id="form-add-equipe" class="formulario formulario-linha" data-papel="coordenador gestor">
+        <label for="add-pessoa">Adicionar pessoa</label>
+        <select id="add-pessoa" name="pessoa" required>
+          <option value="">Escolha um estagiário</option>
+        </select>
+        <button class="btn btn-primario" type="submit">Adicionar à equipe</button>
+      </form>
+      <div class="arvore-equipe" id="arvore-equipe"></div>
+    </section>
+
+    <!-- ===== ABA 4: KANBAN ===== -->
+    <section id="kanban" class="aba-conteudo" aria-labelledby="titulo-kanban">
+      <h2 id="titulo-kanban">Kanban</h2>
+
+      <div class="barra-kanban">
+        <label for="filtro-sprint">Sprint</label>
+        <select id="filtro-sprint" name="sprint"></select>
+
+        <!-- Nova tarefa: <details> abre o formulário sem precisar de JavaScript -->
+        <details class="nova-tarefa" data-papel="coordenador gestor">
+          <summary class="btn btn-secundario">+ Nova tarefa</summary>
+          <form id="form-tarefa" class="formulario formulario-linha">
+            <label for="tar-titulo">Título *</label>
+            <input type="text" id="tar-titulo" name="titulo" required>
+            <label for="tar-responsavel">Responsável</label>
+            <input type="text" id="tar-responsavel" name="responsavel" list="lista-pessoas">
+            <datalist id="lista-pessoas"></datalist>
+            <label for="tar-prazo">Prazo</label>
+            <input type="date" id="tar-prazo" name="prazo">
+            <label for="tar-sprint">Sprint</label>
+            <select id="tar-sprint" name="sprint"></select>
+            <label for="tar-prioridade">Prioridade</label>
+            <select id="tar-prioridade" name="prioridade">
+              <option value="baixa">Baixa</option>
+              <option value="media" selected>Média</option>
+              <option value="alta">Alta</option>
+            </select>
+            <button class="btn btn-primario" type="submit">Adicionar em A fazer</button>
+          </form>
+        </details>
+      </div>
+
+      <!-- Quatro colunas fixas. O JavaScript cria os cartões dentro de cada <ol>.
+           Fluxo: A fazer → Iniciado → Pendente de aprovação → Concluído.
+           O Estagiário leva a tarefa até "Pendente de aprovação"; só o Gestor PMO
+           (ou Mentor/Líder de PMO) aprova e passa para "Concluído". -->
+      <div class="quadro-kanban">
+        <section class="coluna-kanban" data-etapa="a-fazer" aria-labelledby="col-afazer">
+          <h3 id="col-afazer">A fazer <span class="contador">0</span></h3>
+          <ol class="zona-soltar"></ol>
+        </section>
+        <section class="coluna-kanban" data-etapa="iniciado" aria-labelledby="col-iniciado">
+          <h3 id="col-iniciado">Iniciado <span class="contador">0</span></h3>
+          <ol class="zona-soltar"></ol>
+        </section>
+        <section class="coluna-kanban coluna-aprovacao" data-etapa="pendente-aprovacao" aria-labelledby="col-pendente">
+          <h3 id="col-pendente">Pendente de aprovação <span class="contador">0</span></h3>
+          <ol class="zona-soltar"></ol>
+        </section>
+        <section class="coluna-kanban" data-etapa="concluido" aria-labelledby="col-concluido">
+          <h3 id="col-concluido">Concluído <span class="contador">0</span></h3>
+          <ol class="zona-soltar"></ol>
+        </section>
+      </div>
+      <p class="dica" id="dica-kanban">Arraste um cartão para outra coluna (ou use a lista do cartão).
+        Terminou? Leve para <strong>Pendente de aprovação</strong>: o Gestor PMO revisa e conclui.</p>
+    </section>
+
+    <!-- ===== ABA 5: ARQUIVOS ===== -->
+    <section id="arquivos" class="aba-conteudo" aria-labelledby="titulo-arquivos">
+      <h2 id="titulo-arquivos">Arquivos</h2>
+
+      <!-- Os arquivos NÃO são enviados para a plataforma: ficam na pasta do
+           projeto no Google Drive. Aqui guardamos só o LINK de cada um,
+           separado pela sprint em que ele foi produzido. -->
+      <div class="como-anexar">
+        <p><strong>Os arquivos ficam no Google Drive, não na plataforma.</strong>
+           Aqui você registra o <strong>link</strong> de cada arquivo, na sprint em que ele foi produzido.</p>
+        <p>Pasta do projeto no Drive: <span id="pasta-drive">—</span></p>
+        <ol>
+          <li>Coloque o arquivo na <strong>pasta do projeto no Drive</strong>.</li>
+          <li>No Drive, clique com o botão direito no arquivo → <strong>Compartilhar</strong> → <strong>Copiar link</strong>.
+              Confira se a equipe do projeto tem acesso.</li>
+          <li>Abaixo, na <strong>sprint certa</strong>, escreva o nome do arquivo, cole o link e clique em <strong>Adicionar link</strong>.</li>
+        </ol>
+      </div>
+
+      <!-- Uma seção por sprint do projeto (4 sprints = 4 seções). O JavaScript monta. -->
+      <div class="sprints-arquivos" id="sprints-arquivos"></div>
+    </section>
+  </main>
+
+</body>
+</html>
