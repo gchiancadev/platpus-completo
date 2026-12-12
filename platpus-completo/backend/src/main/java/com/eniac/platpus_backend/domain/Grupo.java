@@ -20,7 +20,7 @@ public class Grupo {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 150)
     private String nome;
 
     @ManyToOne(fetch = FetchType.LAZY)

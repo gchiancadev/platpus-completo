@@ -16,4 +16,5 @@ public interface IProjetos extends JpaRepository<Projetos, UUID> {
         WHERE p.id_desafio = :idDesafio
     """)
     boolean existeIdDesafio(@Param("idDesafio") String idDesafio);
+    boolean existsBySetorId(UUID setorId);
 }

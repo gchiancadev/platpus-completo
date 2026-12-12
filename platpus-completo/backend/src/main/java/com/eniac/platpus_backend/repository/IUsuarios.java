@@ -17,4 +17,5 @@ public interface IUsuarios extends JpaRepository<Usuarios, UUID> {
     Optional<Usuarios> findByAuthUserId(UUID authUserId);
 
 
+    boolean existsBySetorId(UUID setorId);
 }

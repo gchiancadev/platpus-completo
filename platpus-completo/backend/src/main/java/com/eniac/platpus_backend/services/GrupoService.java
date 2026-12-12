@@ -2,17 +2,13 @@
 package com.eniac.platpus_backend.services;
 
 import com.eniac.platpus_backend.domain.Grupo;
-import com.eniac.platpus_backend.domain.Projetos;
 import com.eniac.platpus_backend.domain.Usuarios;
 import com.eniac.platpus_backend.domain.enums.Perfil;
 import com.eniac.platpus_backend.dto.GrupoRequest;
 import com.eniac.platpus_backend.dto.GrupoResponse;
-import com.eniac.platpus_backend.dto.ProjetosRequest;
-import com.eniac.platpus_backend.dto.ProjetosResponse;
 import com.eniac.platpus_backend.exception.ConflitoException;
 import com.eniac.platpus_backend.exception.RecursoNaoEncontradoException;
 import com.eniac.platpus_backend.repository.IGrupo;
-import com.eniac.platpus_backend.repository.IProjetos;
 import com.eniac.platpus_backend.repository.IUsuarios;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -21,7 +17,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 public class GrupoService {
@@ -86,7 +81,7 @@ public class GrupoService {
     }
 
 
-    // VALIDAR LIDER
+    // VALIDAR MENTOR
     private Usuarios validarLider(UUID liderId) {
             Usuarios lider = buscarUsuarioId(liderId);
             if (lider.getPerfil() != Perfil.ESTAGIARIO) {
@@ -95,23 +90,44 @@ public class GrupoService {
             return lider;
     }
 
-    // CADASTRAR GRUPO
+    // CADASTRAR PROJETO
     @Transactional
     public GrupoResponse cadastrar(GrupoRequest request) {
 
-        Usuarios lider = validarLider(request.liderId());
-        int capacidade = request.capacidade() != null ? request.capacidade() : 4;
-        Set<Usuarios> membros = buscarEValidarMembros(request.membroIds(), capacidade);
+        Usuarios lider = iUsuarios.findById(request.liderId())
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Lider não encontrado"));
 
+        if (lider.getPerfil() != Perfil.ESTAGIARIO) {
+            throw new ConflitoException("O lider do grupo deve ser um estagiario.");
+        }
+
+        int capacidade = request.capacidade() != null ? request.capacidade() : 4;
+
+        Set<Usuarios> membros = new HashSet<>();
+
+        if (request.membroIds() != null && !request.membroIds().isEmpty()) {
+            List<Usuarios> encrontados = iUsuarios.findAllById(request.membroIds());
+
+            if (encrontados.size() != request.membroIds().size()) {
+                throw new ConflitoException("Um ou mais membro não foram encontrado.");
+            }
+            if (encrontados.size() > capacidade) {
+                throw new ConflitoException("Quantidade de membro excede a capacidade.");
+            }
+            membros.addAll(encrontados);
+        }
         Grupo grupo = new Grupo();
+
         grupo.setNome(request.nome());
         grupo.setLider(lider);
         grupo.setCapacidade(capacidade);
         grupo.setMembros(membros);
 
-        return GrupoResponse.fromEntity(iGrupo.save(grupo));
-    }
+        Grupo grupoSalvo = iGrupo.save(grupo);
 
+        return GrupoResponse.fromEntity(grupoSalvo);
+
+    }
     // LISTAR TODOS
     @Transactional
     public List<GrupoResponse> listarTodos() {

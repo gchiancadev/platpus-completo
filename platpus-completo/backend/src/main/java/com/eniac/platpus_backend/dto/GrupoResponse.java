@@ -27,7 +27,7 @@ public record GrupoResponse(
 
     public static GrupoResponse fromEntity(Grupo grupo) {
 
-        Set<UUID> membrosIds = grupo.getMembros() != null
+        Set<UUID> mebrosIds = grupo.getMembros() != null
                 ? grupo.getMembros().stream()
                 .map(Usuarios::getId)
                 .collect(Collectors.toSet()) : Collections.emptySet();
@@ -38,7 +38,7 @@ public record GrupoResponse(
                 grupo.getLider() != null ? grupo.getLider().getId() : null,
                 grupo.getLider() != null ? grupo.getLider().getNome() : null,
                 grupo.getCapacidade(),
-                membrosIds
+                mebrosIds
         );
     }
 }

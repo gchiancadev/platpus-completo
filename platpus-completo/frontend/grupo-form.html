@@ -15,7 +15,6 @@
   <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
        defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
   <script src="js/config.js" defer></script>
-  <script src="js/dados-exemplo.js" defer></script>
   <script src="js/banco.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
@@ -93,7 +92,7 @@
 
       <!-- type="number" com min e max: o navegador não aceita valor fora da faixa. -->
       <label for="grp-capacidade">Capacidade (integrantes) *</label>
-      <input type="number" id="grp-capacidade" name="capacidade" min="1" max="12" value="8" required>
+      <input type="number" id="grp-capacidade" name="capacidade" min="1" max="4" value="4" required>
 
       <!-- O grupo NÃO pede turno: o turno do grupo é calculado a partir do turno
            de cada integrante (cadastrado em Cadastros → pessoa). -->

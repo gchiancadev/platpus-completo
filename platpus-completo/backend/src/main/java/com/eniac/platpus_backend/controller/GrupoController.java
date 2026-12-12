@@ -3,7 +3,10 @@ package com.eniac.platpus_backend.controller;
 
 import com.eniac.platpus_backend.dto.GrupoRequest;
 import com.eniac.platpus_backend.dto.GrupoResponse;
+import com.eniac.platpus_backend.dto.UsuariosRequest;
+import com.eniac.platpus_backend.dto.UsuariosResponse;
 import com.eniac.platpus_backend.services.GrupoService;
+import com.eniac.platpus_backend.services.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -40,7 +43,7 @@ public class GrupoController {
     }
 
     @PutMapping("/{id}")
-    public GrupoResponse atualizar(
+    public GrupoResponse atualizarGrupo(
             @PathVariable UUID id,
             @Valid @RequestBody GrupoRequest request) {
 
@@ -49,7 +52,7 @@ public class GrupoController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void excluir(@PathVariable UUID id) {
+    public void deletarGrupo(@PathVariable UUID id) {
         grupoService.deleteGrupo(id);
     }
 }

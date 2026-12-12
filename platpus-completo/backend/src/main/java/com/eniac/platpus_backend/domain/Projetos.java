@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -23,7 +24,7 @@ public class Projetos {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "id_desafio", unique = true, length = 50)
+    @Column(name = "id_desafio", unique = true, length = 20)
     private String id_desafio;
 
     @Column(nullable = false, length = 150)
@@ -33,13 +34,30 @@ public class Projetos {
     @Column(name = "setor_projeto", nullable = false, length = 30)
     private SetorProjeto setorProjeto;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "setor_id")
+    private Setor setor;
+
     @Column(name = "data_criacao",
             nullable = false,
             updatable = false)
     private LocalDateTime data_criacao;
 
+    @Column(name = "data_inicio")
+    private LocalDate dataInicio;
+
     @Column(nullable = false)
     private LocalDateTime prazo;
+
+    @Column(name = "pasta_drive", columnDefinition = "TEXT")
+    private String pastaDrive;
+
+    @Column(name = "arquivos_json", columnDefinition = "TEXT")
+    private String arquivosJson;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "lider_pmo_id")
+    private Usuarios liderPmo;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "responsavel_id", nullable = false)

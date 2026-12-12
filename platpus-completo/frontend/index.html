@@ -16,7 +16,6 @@
   <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
        defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
   <script src="js/config.js" defer></script>
-  <script src="js/dados-exemplo.js" defer></script>
   <script src="js/banco.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
@@ -42,7 +41,7 @@
         method="post": login e senha NUNCA devem ir na barra de endereço (o que aconteceria com "get").
         Sem action por enquanto: na fase do JavaScript vamos verificar os dados e levar ao dashboard.html.
       -->
-      <!-- Aviso que aparece enquanto o Supabase não estiver configurado -->
+      <!-- Aviso sobre o modo temporário de autenticação -->
       <p id="aviso-modo" class="mensagem mensagem-info" hidden></p>
 
       <form id="form-login" method="post">
@@ -53,7 +52,7 @@
                placeholder="000000 ou nome@eniac.edu.br"
                autocomplete="username" required>
 
-        <label for="senha">Senha</label>
+        <label for="senha">Senha (não validada nesta versão de desenvolvimento)</label>
         <input type="password" id="senha" name="senha"
                placeholder="Sua senha"
                autocomplete="current-password" required>

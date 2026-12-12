@@ -15,7 +15,6 @@
   <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
        defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
   <script src="js/config.js" defer></script>
-  <script src="js/dados-exemplo.js" defer></script>
   <script src="js/banco.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
@@ -96,10 +95,14 @@
         <input type="text" id="pes-senha" name="senha" minlength="8"
                autocomplete="new-password" aria-describedby="ajuda-senha">
         <small id="ajuda-senha">
-          Deixe em branco para usar a senha padrão <strong id="senha-padrao">PlatPlus</strong>.
-          A pessoa entra com o RA e esta senha, e troca no primeiro acesso.
+          A autenticação será integrada em uma etapa posterior. Esta senha ainda não é armazenada nem validada.
         </small>
       </div>
+
+      <label for="pes-area">Setor (obrigatório para Estagiário)</label>
+      <select id="pes-area" name="area">
+        <option value="">Selecione o setor</option>
+      </select>
 
       <label for="pes-papel">Cargo *</label>
       <select id="pes-papel" name="papel" required>

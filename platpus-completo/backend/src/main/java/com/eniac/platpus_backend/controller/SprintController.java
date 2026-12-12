@@ -14,10 +14,10 @@ import java.util.UUID;
 @RequestMapping("/api/sprint")
 public class SprintController {
 
-    private final SprintService sprintService;
+    private final SprintService sprintServiceservice;
 
-    public SprintController(SprintService sprintService) {
-        this.sprintService = sprintService;
+    public SprintController(SprintService sprintServiceservice) {
+        this.sprintServiceservice = sprintServiceservice;
     }
 
     @PostMapping
@@ -25,35 +25,36 @@ public class SprintController {
     public SprintResponse cadastrar(
             @Valid @RequestBody SprintRequest request) {
 
-        return sprintService.cadastrar(request);
+        return sprintServiceservice.cadastrar(request);
     }
 
     @GetMapping("/{id}")
     public SprintResponse buscarPorId(@PathVariable UUID id) {
-        return sprintService.buscarPorId(id);
+        return sprintServiceservice.buscarPorId(id);
     }
 
     @GetMapping
     public List<SprintResponse> listarTodos() {
-        return sprintService.listarTodos();
-    }
-
-    @GetMapping("/projeto/{projetoId}")
-    public List<SprintResponse> listarPorProjeto(@PathVariable UUID projetoId) {
-        return sprintService.listarPorProjeto(projetoId);
+        return sprintServiceservice.listarTodos();
     }
 
     @PutMapping("/{id}")
-    public SprintResponse atualizar(
+    public SprintResponse atualizarSprint(
             @PathVariable UUID id,
             @Valid @RequestBody SprintRequest request) {
 
-        return sprintService.atualizar(id, request);
+        return sprintServiceservice.atualizar(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void excluir(@PathVariable UUID id) {
-        sprintService.excluir(id);
+    public void deletarSprint(@PathVariable UUID id) {
+        sprintServiceservice.excluir(id);
+    }
+
+    @GetMapping("/projeto/{projetoId}")
+    public List<SprintResponse> listarPorProjeto(
+            @PathVariable UUID projetoId) {
+        return sprintServiceservice.listarPorProjeto(projetoId);
     }
 }

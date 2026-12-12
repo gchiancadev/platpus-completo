@@ -1,22 +1,29 @@
 package com.eniac.platpus_backend.dto;
 
+import com.eniac.platpus_backend.domain.Projetos;
 import com.eniac.platpus_backend.domain.Sprint;
+import com.eniac.platpus_backend.domain.Usuarios;
+import com.eniac.platpus_backend.domain.enums.SetorProjeto;
+import com.eniac.platpus_backend.domain.enums.StatusProjeto;
 import com.eniac.platpus_backend.domain.enums.StatusSprint;
+import com.eniac.platpus_backend.domain.enums.TipoDeProjeto;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public record SprintResponse(
 
         UUID id,
         Integer numero,
         String sprintName,
-        UUID projetoId,
+        UUID projeto,
         StatusSprint statusSprint,
-        LocalDateTime dataInicio,
-        LocalDateTime dataFim,
         LocalDateTime dataCriacao,
-        LocalDateTime atualizadoEm
+        LocalDateTime dataFim,
+        LocalDateTime atualizadoEm,
+        LocalDateTime dataInicio
 
 ) {
 
@@ -28,10 +35,12 @@ public record SprintResponse(
                 sprint.getSprintName(),
                 sprint.getProjeto().getId(),
                 sprint.getStatusSprint(),
-                sprint.getDataInicio(),
-                sprint.getDataFim(),
                 sprint.getDataCriacao(),
-                sprint.getAtualizadoEm()
+                sprint.getDataFim(),
+                sprint.getAtualizadoEm(),
+                sprint.getDataInicio()
+
         );
     }
 }
+

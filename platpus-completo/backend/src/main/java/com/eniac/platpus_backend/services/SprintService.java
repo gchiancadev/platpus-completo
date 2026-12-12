@@ -26,49 +26,48 @@ public class SprintService {
         this.iProjetos = iProjetos;
     }
 
-    private Projetos buscarProjeto(UUID projetoId) {
+    private Projetos buscarProjeto(UUID projetoID) {
 
-        if (projetoId == null) {
-            throw new IllegalArgumentException("O projeto da sprint é obrigatório.");
+        if (projetoID == null) {
+            throw new RecursoNaoEncontradoException("Projeto não encontrado.");
         }
 
-        return iProjetos.findById(projetoId)
+        return iProjetos.findById(projetoID)
                 .orElseThrow(() ->
-                        new RecursoNaoEncontradoException("Projeto não encontrado."));
+                        new RecursoNaoEncontradoException(
+                                "Projeto não encontrado."
+                        )
+                );
     }
-
-    private Sprint buscarSprint(UUID id) {
-        return iSprint.findById(id)
-                .orElseThrow(() ->
-                        new RecursoNaoEncontradoException("Sprint não encontrada."));
-    }
-
     @Transactional
     public SprintResponse buscarPorId(UUID sprintId) {
-        return SprintResponse.fromEntity(buscarSprint(sprintId));
+        Sprint sprint = iSprint.findById(sprintId)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Sprint não encontrada."));
+        return SprintResponse.fromEntity(sprint);
     }
 
     @Transactional
     public SprintResponse cadastrar(SprintRequest request) {
-
         Projetos projeto = buscarProjeto(request.projetoId());
 
         if (iSprint.existsByProjetoIdAndNumero(request.projetoId(), request.numero())) {
             throw new ConflitoException("Já existe uma sprint com esse número neste projeto.");
         }
 
-        StatusSprint status = statusOuPadrao(request.statusSprint());
-
-        validarLimite(projeto, request.numero());
-        validarDatas(request);
+        StatusSprint status = request.statusSprint() != null ? request.statusSprint() : StatusSprint.NAO_INICIADA;
         validarSequencia(request.projetoId(), request.numero(), status);
 
         Sprint sprint = new Sprint();
-        preencher(sprint, request, projeto, status);
+        sprint.setNumero(request.numero());
+        sprint.setSprintName(request.sprintName());
+        sprint.setProjeto(projeto);
+        sprint.setStatusSprint(status);
+        sprint.setDataInicio(request.dataInicio());
+        sprint.setDataFim(request.dataFim());
 
-        return SprintResponse.fromEntity(iSprint.save(sprint));
+        Sprint sprintSalva = iSprint.save(sprint);
+        return SprintResponse.fromEntity(sprintSalva);
     }
-
     @Transactional
     public List<SprintResponse> listarTodos() {
 
@@ -79,11 +78,11 @@ public class SprintService {
     }
 
     @Transactional
-    public List<SprintResponse> listarPorProjeto(UUID projetoId) {
+    public List<SprintResponse> listarPorProjeto(UUID projetoID) {
 
-        buscarProjeto(projetoId);
+        buscarProjeto(projetoID);
 
-        return iSprint.findByProjetoIdOrderByNumeroAsc(projetoId)
+        return iSprint.findByProjetoIdOrderByNumeroAsc(projetoID)
                 .stream()
                 .map(SprintResponse::fromEntity)
                 .toList();
@@ -92,78 +91,76 @@ public class SprintService {
     @Transactional
     public SprintResponse atualizar(UUID id, SprintRequest request) {
 
-        Sprint sprint = buscarSprint(id);
+        Sprint sprint = iSprint.findById(id)
+                .orElseThrow(() ->
+                        new RecursoNaoEncontradoException(
+                                "Sprint não encontrada."
+                        )
+                );
+
+        // Busca o projeto informado
         Projetos projeto = buscarProjeto(request.projetoId());
 
-        if (iSprint.existsByProjetoIdAndNumeroAndIdNot(
-                request.projetoId(), request.numero(), id)) {
-            throw new ConflitoException("Já existe uma sprint com esse número neste projeto.");
+        boolean numeroDuplicado =
+                iSprint.existsByProjetoIdAndNumeroAndIdNot(
+                        request.projetoId(),
+                        request.numero(),
+                        id
+                );
+
+        if (numeroDuplicado) {
+            throw new ConflitoException(
+                    "Já existe uma sprint com esse número neste projeto."
+            );
         }
 
-        StatusSprint status = statusOuPadrao(request.statusSprint());
-
-        validarLimite(projeto, request.numero());
-        validarDatas(request);
+        StatusSprint status = request.statusSprint() != null ? request.statusSprint() : sprint.getStatusSprint();
         validarSequencia(request.projetoId(), request.numero(), status);
 
-        preencher(sprint, request, projeto, status);
-
-        return SprintResponse.fromEntity(iSprint.save(sprint));
-    }
-
-    @Transactional
-    public void excluir(UUID id) {
-        iSprint.delete(buscarSprint(id));
-    }
-
-    private StatusSprint statusOuPadrao(StatusSprint status) {
-        return status != null ? status : StatusSprint.NAO_INICIADA;
-    }
-
-    private void preencher(Sprint sprint, SprintRequest request,
-                           Projetos projeto, StatusSprint status) {
         sprint.setNumero(request.numero());
         sprint.setSprintName(request.sprintName());
         sprint.setProjeto(projeto);
         sprint.setStatusSprint(status);
         sprint.setDataInicio(request.dataInicio());
         sprint.setDataFim(request.dataFim());
+
+        Sprint sprintAtualizada = iSprint.save(sprint);
+
+        return SprintResponse.fromEntity(sprintAtualizada);
     }
 
-    // Projetos INTERNOS têm no máximo 3 sprints; EXTERNOS, no máximo 4.
-    private void validarLimite(Projetos projeto, Integer numero) {
 
-        if (projeto.getTipoDeProjeto() == null) {
-            return;
-        }
-
-        int maximo = projeto.getTipoDeProjeto().getMaxSprint();
-
-        if (numero > maximo) {
-            throw new ConflitoException(
-                    "Projetos do tipo " + projeto.getTipoDeProjeto()
-                            + " podem ter no máximo " + maximo + " sprints.");
-        }
-    }
-
-    private void validarDatas(SprintRequest request) {
-
-        if (request.dataInicio() != null && request.dataFim() != null
-                && request.dataFim().isBefore(request.dataInicio())) {
-            throw new IllegalArgumentException(
-                    "A data de fim deve ser posterior à data de início.");
-        }
-    }
-
-    // Uma sprint só pode entrar EM_ANDAMENTO se a anterior já existir.
-    private void validarSequencia(UUID projetoId, Integer numero, StatusSprint novoStatus) {
+    private void validarSequencia(
+            UUID projetoId,
+            Integer numero,
+            StatusSprint novoStatus
+    ) {
 
         if (novoStatus != StatusSprint.EM_ANDAMENTO || numero == 1) {
             return;
         }
 
-        iSprint.findByProjetoIdAndNumero(projetoId, numero - 1)
+        Sprint sprintAnterior = iSprint
+                .findByProjetoIdAndNumero(projetoId, numero - 1)
                 .orElseThrow(() ->
-                        new ConflitoException("A sprint anterior ainda não foi cadastrada."));
+                        new ConflitoException(
+                                "A sprint anterior ainda não foi cadastrada."
+                        )
+                );
+
+        if (sprintAnterior.getStatusSprint() != StatusSprint.APROVADA) {
+            throw new ConflitoException(
+                    "A sprint anterior precisa ser aprovada pela Qualidade."
+            );
+        }
     }
+
+
+    @Transactional
+    public void excluir(UUID id){
+        Sprint sprint = iSprint.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Sprint não encontrada."));
+        iSprint.delete(sprint);
+    }
+
 }

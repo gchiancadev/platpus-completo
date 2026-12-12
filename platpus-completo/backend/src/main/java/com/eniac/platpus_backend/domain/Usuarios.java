@@ -9,6 +9,9 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.UUID;
+import java.time.LocalTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "usuarios")
@@ -47,6 +50,15 @@ public class Usuarios {
     @Column(name = "turno", length = 20)
     private Turno turno;
 
+    @Column(length = 30)
+    private String titulo;
+
+    @Column(name = "turno_inicio")
+    private LocalTime turnoInicio;
+
+    @Column(name = "turno_fim")
+    private LocalTime turnoFim;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "status_cadastro", nullable = false, length = 20)
     private StatusCadastro statusCadastro = StatusCadastro.PENDENTE;
@@ -54,6 +66,14 @@ public class Usuarios {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cadastrado_por_id")
     private Usuarios cadastradoPor;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "usuario_projetos",
+            joinColumns = @JoinColumn(name = "usuario_id"),
+            inverseJoinColumns = @JoinColumn(name = "projeto_id")
+    )
+    private Set<Projetos> projetos = new HashSet<>();
 
 
     @PrePersist

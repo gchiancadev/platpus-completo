@@ -173,7 +173,7 @@ function linkSeguro(texto) {
 
 // Confere o turno digitado num formulário. Devolve a mensagem de erro (ou "").
 function erroDoTurno(papel, inicio, fim) {
-  if (papel === "colaborador" && (!inicio || !fim)) return "Informe o turno (entrada e saída) do Estagiário.";
+  if (["colaborador", "coordenador"].includes(papel) && (!inicio || !fim)) return "Informe a entrada e a saída do turno.";
   if (Boolean(inicio) !== Boolean(fim)) return "Preencha a entrada e a saída do turno (ou deixe as duas em branco).";
   if (inicio && fim <= inicio) return "A saída precisa ser depois da entrada.";
   return "";
@@ -255,7 +255,7 @@ function ocupacaoDo(grupo, todos, u) {
 // entra no grupo do projeto, se houver vaga.
 function mudancasAoEntrar(u, projeto, todos) {
   const grupo = todos.grupos.find(g => g.id === projeto.grupoId);
-  const cabe = grupo && ocupacaoDo(grupo, todos, u) < (grupo.capacidade || 8);
+  const cabe = grupo && ocupacaoDo(grupo, todos, u) < (grupo.capacidade || 4);
   return { projetoIds: [projeto.id], grupoId: cabe ? grupo.id : "" };
 }
 
@@ -274,8 +274,12 @@ async function soltarLideranca(u, grupoAntigoId, todos) {
   if (!grupoAntigoId || u.grupoId === grupoAntigoId) return;
   const g = todos.grupos.find(x => x.id === grupoAntigoId);
   if (g && g.liderId === u.id) {
-    await Banco.salvar("grupos", { liderId: "" }, g.id);
-    g.liderId = "";
+    const substituto = todos.usuarios.find(x => x.id !== u.id && x.grupoId === grupoAntigoId && x.status === "ativo" && x.papel === "colaborador");
+    if (!substituto) {
+      throw new Error(`O ${g.nome} precisa ter um líder. Cadastre ou aloque outro Estagiário antes de retirar o líder atual.`);
+    }
+    await Banco.salvar("grupos", { liderId: substituto.id }, g.id);
+    g.liderId = substituto.id;
   }
 }
 
@@ -593,10 +597,11 @@ const paginas = {};
 
 /* ===== Login (index.html) ===== */
 paginas.index = async () => {
-  if (Banco.modo === "demonstracao") {
-    mostrarMensagem("#aviso-modo", "Modo demonstração (Supabase ainda não " +
-      "configurado). Teste com RA 100001 (Mentor), 100050 (Líder de PMO), 100200 (Gestor PMO), " +
-      "202601 (Estagiário) ou 202610 (pendente). Senha: plastplus");
+  if (Banco.modo === "java") {
+    mostrarMensagem("#aviso-modo", "API Java conectada. ATENÇÃO: autenticação temporariamente desativada; a senha não é validada. Use somente em ambiente local de desenvolvimento.");
+    $("#senha").required = false;
+    const recuperar = $('a[href="recuperar-senha.html"]');
+    if (recuperar) recuperar.hidden = true;
   }
   // Veio redirecionado porque ainda não foi aprovado?
   if (parametro("aguardando")) {
@@ -625,7 +630,14 @@ paginas.index = async () => {
 
 /* ===== Criar acesso (cadastro.html) ===== */
 paginas.cadastro = async () => {
+  const setoresCadastro = await Banco.listar("setores").catch(() => []);
+  preencherSelect($("#cad-area"), [["", "Selecione seu setor"], ...setoresCadastro.filter(s => s.ativo !== false).map(s => [s.id, s.nome])], false);
+  const atualizarObrigatoriedadeSetor = () => { $("#cad-area").required = $("#cad-cargo").value === "colaborador"; };
+  $("#cad-cargo").addEventListener("change", atualizarObrigatoriedadeSetor);
+  atualizarObrigatoriedadeSetor();
   const senha = $("#cad-senha"), confirma = $("#cad-senha2");
+  senha.required = false; confirma.required = false;
+  senha.closest("fieldset").hidden = true;
   // As duas senhas precisam ser iguais (mensagem aparece no próprio campo)
   const conferir = () => confirma.setCustomValidity(confirma.value && confirma.value !== senha.value ? "As senhas não são iguais." : "");
   senha.addEventListener("input", conferir);
@@ -653,7 +665,7 @@ paginas.cadastro = async () => {
       }
       mostrarMensagem("#sucesso-cadastro", texto);
       ev.target.reset();
-      const entrouDireto = perfil.status === "ativo" && Banco.modo === "supabase";
+      const entrouDireto = perfil.status === "ativo";
       setTimeout(() => {
         location.href = entrouDireto ? "dashboard.html" : "index.html";
       }, 3500);
@@ -668,9 +680,7 @@ paginas["recuperar-senha"] = async () => {
     mostrarMensagem("#erro-recuperar", ""); mostrarMensagem("#sucesso-recuperar", "");
     try {
       await comBotaoOcupado($("button[type=submit]", ev.target), () => Banco.recuperarSenha($("#rec-email").value.trim()));
-      mostrarMensagem("#sucesso-recuperar", Banco.modo === "supabase"
-        ? "Link enviado. Confira sua caixa de entrada (e o spam)."
-        : "Modo demonstração: nenhum e-mail é enviado. A senha dos usuários de exemplo é plastplus.");
+      mostrarMensagem("#sucesso-recuperar", "A recuperação de senha será habilitada quando a autenticação for integrada ao backend.");
     } catch (e) { mostrarMensagem("#erro-recuperar", e.message); }
   });
 };
@@ -1152,7 +1162,7 @@ paginas["projeto-detalhe"] = async () => {
   }
 
   function porNoGrupo(u) {
-    if (ocupacaoDo(grupo, todos, u) >= (grupo.capacidade || 8)) {
+    if (ocupacaoDo(grupo, todos, u) >= (grupo.capacidade || 4)) {
       aviso(`O ${grupo.nome} já está na capacidade máxima.`);
       return;
     }
@@ -1522,7 +1532,7 @@ paginas["grupo-form"] = async () => {
     $("#grp-nome").value = grupo.nome;
     $("#grp-lider").value = grupo.liderId || "";
     $("#grp-projeto").value = grupo.projetoId || "";
-    $("#grp-capacidade").value = grupo.capacidade || 8;
+    $("#grp-capacidade").value = grupo.capacidade || 4;
   } else if (parametro("projeto")) {
     // Veio da aba Equipe de um projeto sem grupo: já deixa o projeto escolhido
     $("#grp-projeto").value = parametro("projeto");
@@ -1846,7 +1856,7 @@ paginas.pessoas = async () => {
       if (grupo) {
         const membros = todos.usuarios.filter(x => x.grupoId === grupo.id);
         const ocupacao = membros.length;
-        if (ocupacao < (grupo.capacidade || 8)) dados.grupoId = grupo.id;
+        if (ocupacao < (grupo.capacidade || 4)) dados.grupoId = grupo.id;
       }
       const ondeEntrou = dados.grupoId ? ` (${grupo.nome})` : "";
       texto = `${u.nome} aprovado no projeto #${projeto.codigo}${ondeEntrou}.`;
@@ -1944,6 +1954,8 @@ paginas["pessoa-form"] = async () => {
     $$('main a[href="pessoas.html"]').forEach(a => { a.href = "configuracoes.html"; });
   }
   preencherSelect($("#pes-grupo"), grupos.map(g => [g.id, g.nome]));
+  const setoresPessoa = await Banco.listar("setores").catch(() => []);
+  preencherSelect($("#pes-area"), [["", "Selecione o setor"], ...setoresPessoa.filter(s => s.ativo !== false).map(s => [s.id, s.nome])], false);
   const ordem = projetos.slice().sort((a, b) => b.codigo - a.codigo);
   preencherSelect($("#pes-projeto"), ordem.map(p => [p.id, `#${p.codigo} · ${p.nome}`]));
 
@@ -1953,6 +1965,8 @@ paginas["pessoa-form"] = async () => {
     if (o.value && !possoGerirPapel(eu, o.value)) o.disabled = true;
   });
 
+  const atualizarObrigatoriedadeSetorPessoa = () => { $("#pes-area").required = $("#pes-papel").value === "colaborador"; };
+  $("#pes-papel").addEventListener("change", atualizarObrigatoriedadeSetorPessoa);
   const idParam = parametro("id") === "eu" ? eu.id : parametro("id");
   const pessoa = idParam ? usuarios.find(u => u.id === idParam) : null;
   if (idParam && !pessoa) {
@@ -1970,6 +1984,7 @@ paginas["pessoa-form"] = async () => {
     return;
   }
   definirTexto("#senha-padrao", PLASTPLUS_CONFIG.senhaPadrao);
+  $("#bloco-senha").hidden = true;
   if (pessoa) {
     $("#bloco-senha").hidden = true;    // senha só se define ao cadastrar
     const titulo = pessoa.id === eu.id ? "Editar meu perfil" : `Editar ${pessoa.nome}`;
@@ -1978,8 +1993,11 @@ paginas["pessoa-form"] = async () => {
     $("#pes-id").value = pessoa.id;
     $("#pes-nome").value = pessoa.nome || "";
     $("#pes-ra").value = pessoa.ra || "";
+    $("#pes-ra").readOnly = true;
     $("#pes-email").value = pessoa.email || "";
+    $("#pes-area").value = pessoa.area || "";
     $("#pes-papel").value = pessoa.papel || "";
+    atualizarObrigatoriedadeSetorPessoa();
     $("#pes-grupo").value = pessoa.grupoId || "";
     $("#pes-turno-inicio").value = pessoa.turnoInicio || "";
     $("#pes-turno-fim").value = pessoa.turnoFim || "";
@@ -1991,6 +2009,7 @@ paginas["pessoa-form"] = async () => {
     if (pessoa.id === eu.id || meuPapel === "gestor") $("#pes-papel").disabled = true;
     $("#pes-email").readOnly = true;
   }
+  atualizarObrigatoriedadeSetorPessoa();
   // Grupo escolhido = projeto do grupo (cada pessoa: 1 grupo em 1 projeto)
   $("#pes-grupo").addEventListener("change", () => {
     const g = todos.grupos.find(x => x.id === $("#pes-grupo").value);
@@ -2016,9 +2035,11 @@ paginas["pessoa-form"] = async () => {
       nome: f.nome.trim(),
       ra: f.ra.trim(),
       email: f.email.trim().toLowerCase(),
+      area: f.area || "",
       turnoInicio: f.turnoInicio || "",
       turnoFim: f.turnoFim || "",
     };
+    if (papel === "colaborador" && !dados.area) { aviso("Selecione o setor do Estagiário."); $("#pes-area").focus(); return; }
     const erroTurno = erroDoTurno(papel, dados.turnoInicio, dados.turnoFim);
     if (erroTurno) { aviso(erroTurno); $("#pes-turno-inicio").focus(); return; }
     // Campo travado = não foi enviado = não mexe nele
@@ -2036,7 +2057,7 @@ paginas["pessoa-form"] = async () => {
     }
     // Entrou num grupo novo? Confere a vaga
     const gNovo = todos.grupos.find(x => x.id === dados.grupoId);
-    if (gNovo && pessoa?.grupoId !== gNovo.id && ocupacaoDo(gNovo, todos, pessoa) >= (gNovo.capacidade || 8)) {
+    if (gNovo && pessoa?.grupoId !== gNovo.id && ocupacaoDo(gNovo, todos, pessoa) >= (gNovo.capacidade || 4)) {
       aviso(`O ${gNovo.nome} já está na capacidade máxima.`);
       return;
     }
@@ -2063,8 +2084,7 @@ paginas["pessoa-form"] = async () => {
       });
     } catch (e) { aviso(e.message); return; }
     if (!pessoa) {
-      const senha = $("#pes-senha").value || PLASTPLUS_CONFIG.senhaPadrao;
-      alert(`${dados.nome} foi cadastrado(a).\n\nLogin: RA ${dados.ra}\nSenha: ${senha}\n\nNo primeiro acesso a plataforma pede para trocar a senha.`);
+      alert(`${dados.nome} foi cadastrado(a).\n\nO login e a senha ainda não estão integrados. A autenticação será habilitada em uma próxima etapa.`);
     }
     location.href = `pessoa-perfil.html?id=${id}`;
   });
@@ -2094,7 +2114,7 @@ paginas["pessoa-perfil"] = async () => {
   $("#pes-email").replaceChildren(pessoa.email ? h("a", { href: `mailto:${pessoa.email}`, texto: pessoa.email }) : "—");
   definirTexto("#pes-papel", NOMES_PAPEL[pessoa.papel] || "—");
   definirTexto("#pes-turno", turnoTexto(pessoa));
-  definirTexto("#pes-area", NOMES_AREA[pessoa.area] || "—");
+  definirTexto("#pes-area", pessoa.areaNome || NOMES_AREA[pessoa.area] || "—");
   definirTexto("#pes-titulo", pessoa.titulo || "—");
   $("#pes-grupo").replaceChildren(...(grupo
     ? [h("a", { href: `grupo-detalhe.html?id=${grupo.id}`, texto: grupo.nome }), " ", selo(statusDoGrupo(grupo, projetos, tarefas))]
@@ -2162,6 +2182,12 @@ paginas.configuracoes = async () => {
   definirTexto("#perfil-papel", (NOMES_PAPEL[eu.papel] || "—") + (eu.status === "pendente" ? " (aguardando aprovação)" : ""));
   $("#btn-editar-perfil").addEventListener("click", () => { location.href = "pessoa-form.html?id=eu"; });
 
+  // A autenticação está deliberadamente desativada nesta etapa.
+  const primeiroAcesso = false;
+  $("#form-senha").hidden = true;
+  $("#aviso-primeiro-acesso").hidden = false;
+  $("#aviso-primeiro-acesso").textContent = "Autenticação e troca de senha serão integradas em uma próxima etapa. Não utilize esta versão em produção.";
+  /*
   // Primeiro acesso: destaca a troca de senha e leva a pessoa até ela
   const primeiroAcesso = eu.trocarSenha || Banco.recuperando;
   if (primeiroAcesso) {
@@ -2174,6 +2200,7 @@ paginas.configuracoes = async () => {
     }
     $(Banco.recuperando ? "#senha-nova" : "#senha-atual").focus();
   }
+  */
 
   // Aparência: tema e visualização (salvos neste navegador)
   const tema = localStorage.getItem(CHAVE_TEMA) || "claro";
@@ -2230,8 +2257,8 @@ paginas.configuracoes = async () => {
       location.reload();
     });
     // No Supabase não há dados de exemplo (cada pessoa precisa de login de verdade)
-    if (Banco.modo === "supabase") botao.hidden = true;
-    $("#auditoria").append(h("p", { class: "dica" }, `Banco atual: ${Banco.modo === "supabase" ? "Supabase" : "modo demonstração (navegador)"}. `), botao);
+    botao.hidden = true;
+    $("#auditoria").append(h("p", { class: "dica" }, `Banco atual: API Java + PostgreSQL. Tarefas, notificações e auditoria ainda ficam somente neste navegador. `), botao);
   }
 };
 

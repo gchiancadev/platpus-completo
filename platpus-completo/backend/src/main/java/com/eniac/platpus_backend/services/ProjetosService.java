@@ -3,6 +3,7 @@ package com.eniac.platpus_backend.services;
 
 import com.eniac.platpus_backend.domain.Grupo;
 import com.eniac.platpus_backend.domain.Projetos;
+import com.eniac.platpus_backend.domain.Setor;
 import com.eniac.platpus_backend.domain.Usuarios;
 import com.eniac.platpus_backend.domain.enums.Perfil;
 import com.eniac.platpus_backend.dto.ProjetosRequest;
@@ -12,6 +13,7 @@ import com.eniac.platpus_backend.exception.RecursoNaoEncontradoException;
 import com.eniac.platpus_backend.repository.IGrupo;
 import com.eniac.platpus_backend.repository.IProjetos;
 import com.eniac.platpus_backend.repository.IUsuarios;
+import com.eniac.platpus_backend.repository.ISetor;
 
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -27,15 +29,24 @@ public class ProjetosService {
     private final IProjetos iProjetos;
     private final IGrupo iGrupo;
     private final IUsuarios iUsuarios;
+    private final ISetor iSetor;
 
     public ProjetosService(
             IProjetos iProjetos,
             IGrupo iGrupo,
-            IUsuarios iUsuarios
+            IUsuarios iUsuarios,
+            ISetor iSetor
     ) {
         this.iProjetos = iProjetos;
         this.iGrupo = iGrupo;
         this.iUsuarios = iUsuarios;
+        this.iSetor = iSetor;
+    }
+
+    private Setor buscarSetor(UUID setorId) {
+        if (setorId == null) return null;
+        return iSetor.findById(setorId).orElseThrow(() ->
+                new RecursoNaoEncontradoException("Setor do projeto não encontrado."));
     }
 
     // BUSCAR GRUPO
@@ -104,13 +115,22 @@ public class ProjetosService {
         return mentor;
     }
 
+    private Usuarios validarLiderPmo(UUID liderPmoId) {
+        if (liderPmoId == null) return null;
+        Usuarios lider = buscarUsuarioId(liderPmoId);
+        if (lider.getPerfil() != Perfil.PMO) {
+            throw new IllegalArgumentException("O Líder de PMO deve possuir perfil PMO.");
+        }
+        return lider;
+    }
+
     // BUSCAR E VALIDAR SUPERVISORES
     private Set<Usuarios> buscarSupervisores(
             Set<UUID> supervisoresIds
     ) {
 
         if (supervisoresIds == null || supervisoresIds.isEmpty()) {
-            return Set.of();
+            return new java.util.HashSet<>();
         }
 
         return supervisoresIds.stream()
@@ -144,9 +164,14 @@ public class ProjetosService {
 
         projeto.setId_desafio(request.id_desafio());
         projeto.setNome(request.nome());
-        projeto.setSetorProjeto(request.setorProjeto());
+        projeto.setSetorProjeto(request.setorProjeto() != null ? request.setorProjeto() : com.eniac.platpus_backend.domain.enums.SetorProjeto.ESTAGIO);
+        projeto.setSetor(buscarSetor(request.setorId()));
+        projeto.setDataInicio(request.dataInicio());
         projeto.setPrazo(request.prazo());
         projeto.setDescricao(request.descricao());
+        projeto.setPastaDrive(request.pastaDrive());
+        projeto.setArquivosJson(request.arquivosJson());
+        projeto.setLiderPmo(validarLiderPmo(request.liderPmoId()));
         projeto.setTipoDeProjeto(request.tipoDeProjeto());
         projeto.setStatus(request.status());
 
@@ -221,9 +246,14 @@ public class ProjetosService {
 
         projeto.setId_desafio(request.id_desafio());
         projeto.setNome(request.nome());
-        projeto.setSetorProjeto(request.setorProjeto());
+        projeto.setSetorProjeto(request.setorProjeto() != null ? request.setorProjeto() : com.eniac.platpus_backend.domain.enums.SetorProjeto.ESTAGIO);
+        projeto.setSetor(buscarSetor(request.setorId()));
+        projeto.setDataInicio(request.dataInicio());
         projeto.setPrazo(request.prazo());
         projeto.setDescricao(request.descricao());
+        projeto.setPastaDrive(request.pastaDrive());
+        projeto.setArquivosJson(request.arquivosJson());
+        projeto.setLiderPmo(validarLiderPmo(request.liderPmoId()));
         projeto.setTipoDeProjeto(request.tipoDeProjeto());
         projeto.setStatus(request.status());
 

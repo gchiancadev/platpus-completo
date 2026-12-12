@@ -15,7 +15,6 @@
   <!-- JavaScript, na ordem: chaves do banco → dados de exemplo → conexão com o banco → telas.
        defer = carrega junto com a página e só executa depois que o HTML estiver pronto. -->
   <script src="js/config.js" defer></script>
-  <script src="js/dados-exemplo.js" defer></script>
   <script src="js/banco.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
@@ -108,13 +107,13 @@
 
       <!-- Grupo 3: senha -->
       <fieldset>
-        <legend>Senha</legend>
+        <legend>Senha (autenticação ainda não integrada)</legend>
 
         <label for="cad-senha">Senha *</label>
         <input type="password" id="cad-senha" name="senha"
                minlength="8" autocomplete="new-password"
                aria-describedby="regra-senha" required>
-        <small id="regra-senha">Mínimo de 8 caracteres.</small>
+        <small id="regra-senha">Campo mantido na interface; a senha ainda não é armazenada nem validada pelo backend nesta etapa.</small>
 
         <label for="cad-senha2">Confirmar senha *</label>
         <input type="password" id="cad-senha2" name="confirmar-senha"

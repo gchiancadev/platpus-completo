@@ -9,12 +9,11 @@ import java.util.UUID;
 
 public interface ISprint extends JpaRepository<Sprint, UUID> {
 
+    boolean existsByProjetoIdAndNumero(UUID projetoId, Integer numero);
 
     List<Sprint> findByProjetoIdOrderByNumeroAsc(UUID projetoId);
 
     Optional<Sprint> findByProjetoIdAndNumero(UUID projetoId, Integer numero);
 
-    boolean existsByProjetoIdAndNumeroAndIdNot(UUID projetctId, Integer numero, UUID id);
-
-    boolean existsByProjetoIdAndNumero(UUID projetctId, Integer numero);
+    boolean existsByProjetoIdAndNumeroAndIdNot(UUID projetoId, Integer numero, UUID id);
 }

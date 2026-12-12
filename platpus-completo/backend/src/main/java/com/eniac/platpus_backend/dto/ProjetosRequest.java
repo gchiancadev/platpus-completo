@@ -1,4 +1,3 @@
-
 package com.eniac.platpus_backend.dto;
 
 import com.eniac.platpus_backend.domain.enums.SetorProjeto;
@@ -8,13 +7,13 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Set;
 import java.util.UUID;
 
 public record ProjetosRequest(
-
-        @Size(max = 50, message = "O ID do desafio deve ter no máximo 50 caracteres.")
+        @Size(max = 20, message = "O código do projeto deve ter no máximo 20 caracteres.")
         String id_desafio,
 
         @NotBlank(message = "O nome do projeto é obrigatório.")
@@ -22,7 +21,11 @@ public record ProjetosRequest(
         String nome,
 
         @NotNull(message = "O setor do projeto é obrigatório.")
+        UUID setorId,
         SetorProjeto setorProjeto,
+
+        @NotNull(message = "A data de início é obrigatória.")
+        LocalDate dataInicio,
 
         @NotNull(message = "O prazo é obrigatório.")
         LocalDateTime prazo,
@@ -33,16 +36,16 @@ public record ProjetosRequest(
         @NotNull(message = "O mentor é obrigatório.")
         UUID mentorId,
 
+        UUID liderPmoId,
         UUID grupoId,
-
         Set<UUID> supervisoresIds,
-
         String descricao,
+        String pastaDrive,
+        String arquivosJson,
 
         @NotNull(message = "O tipo do projeto é obrigatório.")
         TipoDeProjeto tipoDeProjeto,
 
         @NotNull(message = "O status do projeto é obrigatório.")
         StatusProjeto status
-
 ) {}
