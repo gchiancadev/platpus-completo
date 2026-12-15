@@ -4,12 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a70fd668-dfde-4a45-b2cf-ec9880d08dda" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platpus-completo/backend/src/main/java/com/eniac/platpus_backend/controller/SetorController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/platpus-completo/backend/src/main/java/com/eniac/platpus_backend/services/SprintService.java" beforeDir="false" afterPath="$PROJECT_DIR$/platpus-completo/backend/src/main/java/com/eniac/platpus_backend/services/SprintService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/platpus-completo/frontend/js/config.js" beforeDir="false" afterPath="$PROJECT_DIR$/platpus-completo/frontend/js/config.js" afterDir="false" />
-    </list>
+    <list default="true" id="a70fd668-dfde-4a45-b2cf-ec9880d08dda" name="Changes" comment="Aponta frontend para API no Railway" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -17,6 +12,77 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "rafa-begginer"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/gchiancadev/platpus-completo.git",
+    "accountId": "7c3a7957-06c0-4014-a9c1-e718cb331477"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="9.711138717711407E-5" />
+      <entry key="MS500" value="0.1575629239478732" />
+      <entry key="S2" value="0.6300333050449208" />
+      <entry key="S5" value="0.8312763083772311" />
+      <entry key="S10" value="0.9117435540639873" />
+      <entry key="S30" value="0.9696706126674182" />
+      <entry key="S60" value="0.9847185448987026" />
+      <entry key="M2" value="0.9923298569017777" />
+      <entry key="M5" value="0.9969248540049651" />
+      <entry key="M10" value="0.9984612431161087" />
+      <entry key="M15" value="0.9989738988114609" />
+      <entry key="M30" value="0.9994868177277082" />
+      <entry key="H1" value="0.9997433759358989" />
+      <entry key="H2" value="0.9998716797349042" />
+      <entry key="H4" value="0.9999358378090587" />
+      <entry key="D1" value="0.9999893060156106" />
+      <entry key="W1" value="0.9999984722809426" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8,
@@ -91,5 +157,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Aponta frontend para API no Railway" />
+    <option name="LAST_COMMIT_MESSAGE" value="Aponta frontend para API no Railway" />
   </component>
 </project>
