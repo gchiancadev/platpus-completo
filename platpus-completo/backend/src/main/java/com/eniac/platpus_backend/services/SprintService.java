@@ -62,8 +62,7 @@ public class SprintService {
         sprint.setSprintName(request.sprintName());
         sprint.setProjeto(projeto);
         sprint.setStatusSprint(status);
-        sprint.setDataInicio(request.dataInicio());
-        sprint.setDataFim(request.dataFim());
+
 
         Sprint sprintSalva = iSprint.save(sprint);
         return SprintResponse.fromEntity(sprintSalva);
@@ -121,8 +120,7 @@ public class SprintService {
         sprint.setSprintName(request.sprintName());
         sprint.setProjeto(projeto);
         sprint.setStatusSprint(status);
-        sprint.setDataInicio(request.dataInicio());
-        sprint.setDataFim(request.dataFim());
+
 
         Sprint sprintAtualizada = iSprint.save(sprint);
 
